@@ -173,17 +173,11 @@ dependencies {
         implementation(libs.androidx.compose.window.size)
         implementation(libs.androidx.core.ktx)
     }
-    implementation(libs.miuix.ui)
-    implementation(libs.miuix.blur)
-    implementation(libs.miuix.glass)
-    implementation(libs.miuix.icons.symbol)
-    implementation(libs.miuix.material)
-    implementation(libs.miuix.nav)
-    implementation(libs.miuix.preference)
     implementation(libs.androidx.navigationevent)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.activity.compose)
+    implementation(libs.compose.material.icons.extended)
     // 只使用 GFM 解析器；聊天渲染层由 ui/markdown 自建，按块冻结并接入逐字显现。
     implementation(libs.intellij.markdown)
     implementation(libs.ratex.android)

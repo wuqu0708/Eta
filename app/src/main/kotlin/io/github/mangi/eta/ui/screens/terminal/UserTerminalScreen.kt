@@ -78,8 +78,8 @@ import io.github.mangi.eta.ui.m3.InfiniteProgressIndicator
 import io.github.mangi.eta.ui.m3.Text
 import io.github.mangi.eta.ui.m3.TextButton
 import io.github.mangi.eta.ui.m3.TextField
-import top.yukonga.miuix.kmp.glass.GlassPopup
-import top.yukonga.miuix.kmp.glass.GlassPopupItem
+import io.github.mangi.eta.ui.m3.GlassPopup
+import io.github.mangi.eta.ui.m3.GlassPopupItem
 import io.github.mangi.eta.ui.components.rememberSymbolVector
 import io.github.mangi.eta.ui.flat.MiuixIcons
 import io.github.mangi.eta.ui.flat.Computer

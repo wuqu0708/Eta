@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import io.github.mangi.eta.ui.m3.Card
 import io.github.mangi.eta.ui.m3.Text
 import io.github.mangi.eta.ui.m3.MiuixTheme
-import top.yukonga.miuix.kmp.utils.PressFeedbackType
+import io.github.mangi.eta.ui.m3.PressFeedbackType
 
 @Composable
 internal fun FeatureCard(

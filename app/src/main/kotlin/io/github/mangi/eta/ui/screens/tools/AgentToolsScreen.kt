@@ -59,18 +59,18 @@ import io.github.mangi.eta.ui.m3.Card
 import io.github.mangi.eta.ui.m3.MiuixScrollBehavior
 import io.github.mangi.eta.ui.m3.SmallTitle
 import io.github.mangi.eta.ui.m3.Text
-import top.yukonga.miuix.kmp.basic.rememberTopAppBarState
-import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
-import top.yukonga.miuix.kmp.glass.GlassSegmentedTabRow
-import top.yukonga.miuix.kmp.glass.GlassTopAppBarDefaults
-import top.yukonga.miuix.kmp.glass.glassPress
+import io.github.mangi.eta.ui.m3.rememberTopAppBarState
+import io.github.mangi.eta.ui.m3.rememberLayerBackdrop
+import io.github.mangi.eta.ui.m3.GlassSegmentedTabRow
+import io.github.mangi.eta.ui.m3.GlassTopAppBarDefaults
+import io.github.mangi.eta.ui.m3.glassPress
 import io.github.mangi.eta.ui.m3.ArrowPreference
 import io.github.mangi.eta.ui.flat.squircleBorder
 import io.github.mangi.eta.ui.flat.squircleSurface
 import io.github.mangi.eta.ui.m3.MiuixTheme
-import top.yukonga.miuix.kmp.utils.overScrollVertical
-import top.yukonga.miuix.kmp.utils.scrollEndHaptic
-import top.yukonga.miuix.kmp.utils.springAnimateToPage
+import io.github.mangi.eta.ui.m3.overScrollVertical
+import io.github.mangi.eta.ui.m3.scrollEndHaptic
+import io.github.mangi.eta.ui.m3.springAnimateToPage
 
 private const val ALL_GROUP_FILTER = "__all__"
 

@@ -10,9 +10,9 @@ import io.github.mangi.eta.ui.app.LocalHorizontalCutoutSides
 import io.github.mangi.eta.ui.layout.horizontalCutoutPadding
 import io.github.mangi.eta.ui.layout.rememberIsWideScreen
 import io.github.mangi.eta.ui.m3.ScrollBehavior
-import top.yukonga.miuix.kmp.blur.Backdrop
-import top.yukonga.miuix.kmp.glass.GlassTopAppBar
-import top.yukonga.miuix.kmp.glass.GlassTopAppBarDefaults
+import io.github.mangi.eta.ui.m3.Backdrop
+import io.github.mangi.eta.ui.m3.GlassTopAppBar
+import io.github.mangi.eta.ui.m3.GlassTopAppBarDefaults
 import io.github.mangi.eta.ui.m3.MiuixTheme
 
 /**

@@ -66,11 +66,11 @@ import io.github.mangi.eta.ui.m3.Icon
 import io.github.mangi.eta.ui.m3.InfiniteProgressIndicator
 import io.github.mangi.eta.ui.m3.Text
 import io.github.mangi.eta.ui.m3.TextButton
-import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
+import io.github.mangi.eta.ui.m3.rememberLayerBackdrop
 import io.github.mangi.eta.ui.m3.GlassDialog
 import io.github.mangi.eta.ui.m3.GlassDialogButton
 import io.github.mangi.eta.ui.m3.GlassDialogButtonRole
-import top.yukonga.miuix.kmp.glass.GlassSegmentedTabRow
+import io.github.mangi.eta.ui.m3.GlassSegmentedTabRow
 import io.github.mangi.eta.ui.flat.MiuixIcons
 import io.github.mangi.eta.ui.flat.Delete
 import io.github.mangi.eta.ui.flat.Notes

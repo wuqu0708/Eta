@@ -42,7 +42,7 @@ import io.github.mangi.eta.ui.m3.ButtonDefaults
 import io.github.mangi.eta.ui.m3.Card
 import io.github.mangi.eta.ui.m3.InfiniteProgressIndicator
 import io.github.mangi.eta.ui.m3.InputField
-import top.yukonga.miuix.kmp.basic.SearchBar
+import io.github.mangi.eta.ui.m3.SearchBar
 import io.github.mangi.eta.ui.m3.SmallTitle
 import io.github.mangi.eta.ui.m3.Text
 import io.github.mangi.eta.ui.m3.TextButton

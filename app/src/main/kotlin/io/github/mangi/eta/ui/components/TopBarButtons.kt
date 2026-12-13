@@ -11,8 +11,8 @@ import androidx.compose.ui.unit.dp
 import io.github.mangi.eta.R
 import io.github.mangi.eta.ui.app.LocalShowTopBarBackButton
 import io.github.mangi.eta.ui.m3.Icon
-import top.yukonga.miuix.kmp.blur.Backdrop
-import top.yukonga.miuix.kmp.glass.GlassIconButton
+import io.github.mangi.eta.ui.m3.Backdrop
+import io.github.mangi.eta.ui.m3.GlassIconButton
 import io.github.mangi.eta.ui.flat.MiuixIcons
 import io.github.mangi.eta.ui.flat.ChevronBackward
 import io.github.mangi.eta.ui.flat.VariableSymbol

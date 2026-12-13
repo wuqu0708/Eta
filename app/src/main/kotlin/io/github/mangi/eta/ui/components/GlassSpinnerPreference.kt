@@ -32,17 +32,17 @@ import io.github.mangi.eta.ui.m3.BasicComponentDefaults
 import io.github.mangi.eta.ui.m3.DropdownArrowEndAction
 import io.github.mangi.eta.ui.m3.DropdownItem
 import io.github.mangi.eta.ui.m3.Text
-import top.yukonga.miuix.kmp.blur.Backdrop
-import top.yukonga.miuix.kmp.glass.GlassDropdownPopup
-import top.yukonga.miuix.kmp.glass.GlassPopupDefaults
-import top.yukonga.miuix.kmp.glass.GlassPopupItem
-import top.yukonga.miuix.kmp.glass.GlassPopupSizing
+import io.github.mangi.eta.ui.m3.Backdrop
+import io.github.mangi.eta.ui.m3.GlassDropdownPopup
+import io.github.mangi.eta.ui.m3.GlassPopupDefaults
+import io.github.mangi.eta.ui.m3.GlassPopupItem
+import io.github.mangi.eta.ui.m3.GlassPopupSizing
 import top.yukonga.miuix.kmp.glass.GlassPopupVisuals
-import top.yukonga.miuix.kmp.glass.glassPopupAnchorRow
-import top.yukonga.miuix.kmp.glass.glassPopupAnchorValue
-import top.yukonga.miuix.kmp.glass.rememberGlassPopupAnchor
+import io.github.mangi.eta.ui.m3.glassPopupAnchorRow
+import io.github.mangi.eta.ui.m3.glassPopupAnchorValue
+import io.github.mangi.eta.ui.m3.rememberGlassPopupAnchor
 import io.github.mangi.eta.ui.m3.MiuixTheme
-import top.yukonga.miuix.kmp.utils.MiuixPopupUtils.Companion.PopupLayout
+import io.github.mangi.eta.ui.m3.MiuixPopupUtils.Companion.PopupLayout
 
 /**
  * 支持双行摘要（[DropdownItem.summary]）与单行禁用态的 OS4 玻璃下拉设置行。

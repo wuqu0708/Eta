@@ -1,46 +1,37 @@
 package io.github.mangi.eta.ui.app
 
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import io.github.mangi.eta.data.model.AppearanceAccentColor
-import io.github.mangi.eta.data.model.AppearancePaletteStyle
 import io.github.mangi.eta.data.model.AppearanceSettings
 import io.github.mangi.eta.data.model.AppearanceThemeMode
 import io.github.mangi.eta.data.model.DEFAULT_APPEARANCE_DENSITY_SCALE
 import io.github.mangi.eta.data.model.normalizeAppearanceDensityScale
-import io.github.mangi.eta.ui.components.DemandSceneBackdrop
-import io.github.mangi.eta.ui.components.TopLayerHost
-import io.github.mangi.eta.ui.components.TopLayerState
-import io.github.mangi.eta.ui.components.captureGlassBackdrop
-import io.github.mangi.eta.ui.components.rememberGlassBackdrop
-import kotlinx.coroutines.delay
-import androidx.compose.material3.Scaffold
-import top.yukonga.miuix.kmp.squircle.LocalSquircleEnabled
-import top.yukonga.miuix.kmp.theme.ColorSchemeMode
-import top.yukonga.miuix.kmp.theme.Colors
-import top.yukonga.miuix.kmp.theme.LocalContentColor
+import io.github.mangi.eta.ui.m3.LocalSquircleEnabled
 import io.github.mangi.eta.ui.m3.MiuixTheme
-import top.yukonga.miuix.kmp.theme.ThemeColorSpec
-import top.yukonga.miuix.kmp.theme.ThemeController
-import top.yukonga.miuix.kmp.theme.ThemePaletteStyle
-import top.yukonga.miuix.kmp.theme.platformDynamicColors
-import top.yukonga.miuix.kmp.utils.MiuixPopupUtils.Companion.MiuixPopupHost
+import io.github.mangi.eta.ui.m3.isRuntimeShaderSupported
 
+/**
+ * 应用主题（二改，纯 Material 3）。
+ *
+ * 原实现基于 miuix 的 ThemeController / Monet 动态取色 / RuntimeShader 超椭圆，
+ * 现已全部换成 Material 3：用强调色种子手工构造 [ColorScheme]，不依赖任何 miuix 主题机。
+ *
+ * 视觉目标对齐 PiliPlus：M3 配色阶梯 + 规整圆角 + 无阴影无模糊。
+ */
 @Composable
 fun AgentAppTheme(
     appearance: AppearanceSettings,
@@ -55,11 +46,6 @@ fun AgentAppTheme(
         AppearanceThemeMode.LIGHT -> false
         AppearanceThemeMode.DARK -> true
     }
-    val controller = rememberAppearanceThemeController(
-        appearance = appearance,
-        isDark = isDark,
-        preserveSystemMode = true,
-    )
 
     var lastNotifiedDarkMode by remember { mutableStateOf<Boolean?>(null) }
     SideEffect {
@@ -69,196 +55,112 @@ fun AgentAppTheme(
         }
     }
 
-    MiuixTheme(controller = controller) {
-        val baseColors = MiuixTheme.colorScheme
-        val themedColors = remember(baseColors, appearance.monetEnabled, appearance.pureBlackEnabled, isDark) {
-            applyPureBlackBackground(baseColors, appearance, isDark)
-        }
-        val baseDensity = LocalDensity.current
-        val effectiveScale = if (applyDensityScale) {
-            normalizeAppearanceDensityScale(appearance.densityScale)
-        } else {
-            DEFAULT_APPEARANCE_DENSITY_SCALE
-        }
-        val appDensity = remember(baseDensity, effectiveScale) {
-            if (effectiveScale == DEFAULT_APPEARANCE_DENSITY_SCALE) {
-                baseDensity
-            } else {
-                Density(
-                    density = baseDensity.density * effectiveScale,
-                    fontScale = baseDensity.fontScale,
-                )
-            }
-        }
-
-        MiuixTheme(colors = themedColors) {
-            CompositionLocalProvider(
-                LocalContentColor provides themedColors.onBackground,
-                LocalAppearanceSettings provides appearance,
-                LocalResolvedDarkMode provides isDark,
-                LocalPlatformDensity provides baseDensity,
-                LocalDensity provides appDensity,
-                // 二改：关闭 miuix 超椭圆，改用 Material 圆角，视觉对齐 PiliPlus。
-                LocalSquircleEnabled provides false,
-            ) {
-                if (provideGlassHost) {
-                    val surfaceColor = themedColors.surface
-                    val delegateBackdrop = rememberGlassBackdrop(surfaceColor)
-                    val sceneBackdrop = remember(delegateBackdrop) {
-                        delegateBackdrop?.let { DemandSceneBackdrop(it, fallbackColor = surfaceColor) }
-                    }
-                    val topLayer = remember { TopLayerState() }
-                    var hasActiveMiuixPopup by remember { mutableStateOf(false) }
-                    var hasActiveTopLayerOverlay by remember { mutableStateOf(false) }
-                    val hasActiveOverlay = hasActiveMiuixPopup || hasActiveTopLayerOverlay
-                    val captureActive = hasActiveOverlay || sceneBackdrop?.isActive == true
-                    if (sceneBackdrop != null) {
-                        SideEffect {
-                            sceneBackdrop.fallbackColor = surfaceColor
-                            sceneBackdrop.setDelegateAttached(captureActive)
-                        }
-                        LaunchedEffect(sceneBackdrop.isActive, hasActiveOverlay) {
-                            if (!sceneBackdrop.isActive || hasActiveOverlay) return@LaunchedEffect
-                            while (sceneBackdrop.isActive && !hasActiveOverlay) {
-                                delay(250L)
-                                sceneBackdrop.refreshIdleState()
-                            }
-                        }
-                    }
-                    Scaffold(
-                        modifier = Modifier.fillMaxSize(),
-                        containerColor = Color.Transparent,
-                        contentWindowInsets = WindowInsets(0),
-                        popupHost = {
-                            Box(
-                                modifier = Modifier.onSizeChanged { size ->
-                                    hasActiveMiuixPopup = size.width > 0 && size.height > 0
-                                },
-                            ) {
-                                MiuixPopupHost()
-                            }
-                        },
-                    ) {
-                        CompositionLocalProvider(
-                            LocalGlassSceneBackdrop provides sceneBackdrop,
-                            LocalTopLayer provides topLayer,
-                        ) {
-                            Box(modifier = Modifier.fillMaxSize()) {
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxSize()
-                                        .captureGlassBackdrop(
-                                            if (captureActive) delegateBackdrop else null,
-                                        ),
-                                ) {
-                                    content()
-                                }
-                                TopLayerHost(
-                                    state = topLayer,
-                                    onActiveOverlayChanged = { hasActiveTopLayerOverlay = it },
-                                )
-                            }
-                        }
-                    }
-                } else {
-                    content()
-                }
-            }
-        }
+    val seed = remember(appearance.accentColor) { appearance.accentColor.seedColor() }
+    val scheme = remember(seed, isDark, appearance.pureBlackEnabled) {
+        buildM3Scheme(seed, isDark, appearance.pureBlackEnabled)
     }
-}
 
-@Composable
-internal fun rememberAppearanceThemeColors(
-    appearance: AppearanceSettings,
-    isDark: Boolean,
-): Colors {
-    val rawColors = rememberAppearanceThemeController(
-        appearance = appearance,
-        isDark = isDark,
-        preserveSystemMode = false,
-    ).currentColors()
-    return remember(rawColors, appearance.monetEnabled, appearance.pureBlackEnabled, isDark) {
-        applyPureBlackBackground(rawColors, appearance, isDark)
-    }
-}
-
-@Composable
-private fun rememberAppearanceThemeController(
-    appearance: AppearanceSettings,
-    isDark: Boolean,
-    preserveSystemMode: Boolean,
-): ThemeController {
-    val colorSchemeMode = when {
-        !preserveSystemMode && appearance.monetEnabled && isDark -> ColorSchemeMode.MonetDark
-        !preserveSystemMode && appearance.monetEnabled -> ColorSchemeMode.MonetLight
-        !preserveSystemMode && isDark -> ColorSchemeMode.Dark
-        !preserveSystemMode -> ColorSchemeMode.Light
-        !appearance.monetEnabled && appearance.themeMode == AppearanceThemeMode.LIGHT -> ColorSchemeMode.Light
-        !appearance.monetEnabled && appearance.themeMode == AppearanceThemeMode.DARK -> ColorSchemeMode.Dark
-        !appearance.monetEnabled -> ColorSchemeMode.System
-        appearance.themeMode == AppearanceThemeMode.LIGHT -> ColorSchemeMode.MonetLight
-        appearance.themeMode == AppearanceThemeMode.DARK -> ColorSchemeMode.MonetDark
-        else -> ColorSchemeMode.MonetSystem
-    }
-    val systemSeedColor = if (
-        appearance.monetEnabled &&
-        appearance.accentColor == AppearanceAccentColor.SYSTEM &&
-        appearance.paletteStyle != AppearancePaletteStyle.TONAL_SPOT
-    ) {
-        platformDynamicColors(isDark).primary
+    val baseDensity = LocalDensity.current
+    val effectiveScale = if (applyDensityScale) {
+        normalizeAppearanceDensityScale(appearance.densityScale)
     } else {
-        null
+        DEFAULT_APPEARANCE_DENSITY_SCALE
     }
-    val keyColor = when {
-        !appearance.monetEnabled -> null
-        appearance.accentColor == AppearanceAccentColor.SYSTEM -> systemSeedColor
-        else -> appearance.accentColor.seedColor()
+    val appDensity = remember(baseDensity, effectiveScale) {
+        if (effectiveScale == DEFAULT_APPEARANCE_DENSITY_SCALE) {
+            baseDensity
+        } else {
+            Density(
+                density = baseDensity.density * effectiveScale,
+                fontScale = baseDensity.fontScale,
+            )
+        }
     }
-    return remember(colorSchemeMode, keyColor, appearance.paletteStyle, isDark) {
-        ThemeController(
-            colorSchemeMode = colorSchemeMode,
-            keyColor = keyColor,
-            colorSpec = ThemeColorSpec.Spec2025,
-            paletteStyle = appearance.paletteStyle.toMiuixPaletteStyle(),
-            isDark = isDark,
-        )
-    }
-}
 
-private fun applyPureBlackBackground(
-    colors: Colors,
-    appearance: AppearanceSettings,
-    isDark: Boolean,
-): Colors = if (appearance.monetEnabled && appearance.pureBlackEnabled && isDark) {
-    colors.copy(
-        background = Color.Black,
-        surface = Color.Black,
-    )
-} else {
-    colors
-}
-
-private fun AppearancePaletteStyle.toMiuixPaletteStyle(): ThemePaletteStyle = when (this) {
-    AppearancePaletteStyle.TONAL_SPOT -> ThemePaletteStyle.TonalSpot
-    AppearancePaletteStyle.NEUTRAL -> ThemePaletteStyle.Neutral
-    AppearancePaletteStyle.VIBRANT -> ThemePaletteStyle.Vibrant
-    AppearancePaletteStyle.EXPRESSIVE -> ThemePaletteStyle.Expressive
-    AppearancePaletteStyle.RAINBOW -> ThemePaletteStyle.Rainbow
-    AppearancePaletteStyle.FRUIT_SALAD -> ThemePaletteStyle.FruitSalad
-    AppearancePaletteStyle.MONOCHROME -> ThemePaletteStyle.Monochrome
-    AppearancePaletteStyle.FIDELITY -> ThemePaletteStyle.Fidelity
-    AppearancePaletteStyle.CONTENT -> ThemePaletteStyle.Content
-    AppearancePaletteStyle.CMF -> ThemePaletteStyle.Cmf
+    MaterialTheme(colorScheme = scheme) {
+        CompositionLocalProvider(
+            LocalAppearanceSettings provides appearance,
+            LocalResolvedDarkMode provides isDark,
+            LocalPlatformDensity provides baseDensity,
+            LocalDensity provides appDensity,
+            // 扁平版不再使用超椭圆。
+            LocalSquircleEnabled provides false,
+        ) {
+            content()
+        }
+    }
 }
 
 /**
- * 强调色种子（二改）：色值与 PiliPlus `colorThemeTypes` 逐项对齐。
+ * 由种子色构造 M3 配色。
  *
- * PiliPlus 默认绿 0xFF5CB67B；粉红 0xFFFF7299；其余取 Material 标准色。
+ * 不引入 material-color-utilities，用固定明度阶梯近似 Material You 的 tonal palette：
+ * 浅色主题用低明度 primary + 高明度 container，深色主题反过来。
+ */
+private fun buildM3Scheme(seed: Color, isDark: Boolean, pureBlack: Boolean): ColorScheme {
+    val base = if (isDark) darkColorScheme() else lightColorScheme()
+    val surfaceBg = if (isDark) {
+        if (pureBlack) Color.Black else Color(0xFF121212)
+    } else {
+        Color(0xFFFDFDFD)
+    }
+    val surfaceContainer = if (isDark) Color(0xFF1E1F22) else Color(0xFFF4F4F6)
+    val surfaceContainerHigh = if (isDark) Color(0xFF26272B) else Color(0xFFEDEDEF)
+    val surfaceContainerHighest = if (isDark) Color(0xFF2E2F33) else Color(0xFFE5E5E8)
+    val surfaceContainerLow = if (isDark) Color(0xFF18191C) else Color(0xFFFAFAFB)
+
+    val primary = if (isDark) seed.lighten(0.25f) else seed.darken(0.1f)
+    val onPrimary = if (isDark) Color(0xFF0D0D0D) else Color.White
+    val primaryContainer = if (isDark) seed.darken(0.45f) else seed.lighten(0.72f)
+    val onPrimaryContainer = if (isDark) seed.lighten(0.6f) else seed.darken(0.5f)
+
+    val onSurface = if (isDark) Color(0xFFF2F2F2) else Color(0xFF1A1A1A)
+    val onSurfaceVariant = if (isDark) Color(0xFF9A9AA6) else Color(0xFF6E6E80)
+    val outline = if (isDark) Color(0xFF4A4A52) else Color(0xFFC4C4CC)
+    val outlineVariant = if (isDark) Color(0xFF33333A) else Color(0xFFE0E0E5)
+
+    return base.copy(
+        primary = primary,
+        onPrimary = onPrimary,
+        primaryContainer = primaryContainer,
+        onPrimaryContainer = onPrimaryContainer,
+        secondary = primary,
+        onSecondary = onPrimary,
+        tertiary = seed,
+        background = surfaceBg,
+        onBackground = onSurface,
+        surface = surfaceBg,
+        onSurface = onSurface,
+        surfaceVariant = surfaceContainer,
+        onSurfaceVariant = onSurfaceVariant,
+        surfaceContainer = surfaceContainer,
+        surfaceContainerHigh = surfaceContainerHigh,
+        surfaceContainerHighest = surfaceContainerHighest,
+        surfaceContainerLow = surfaceContainerLow,
+        outline = outline,
+        outlineVariant = outlineVariant,
+    )
+}
+
+private fun Color.darken(factor: Float): Color = Color(
+    red = (red * (1f - factor)).coerceIn(0f, 1f),
+    green = (green * (1f - factor)).coerceIn(0f, 1f),
+    blue = (blue * (1f - factor)).coerceIn(0f, 1f),
+    alpha = alpha,
+)
+
+private fun Color.lighten(factor: Float): Color = Color(
+    red = (red + (1f - red) * factor).coerceIn(0f, 1f),
+    green = (green + (1f - green) * factor).coerceIn(0f, 1f),
+    blue = (blue + (1f - blue) * factor).coerceIn(0f, 1f),
+    alpha = alpha,
+)
+
+/**
+ * 强调色种子（二改）：色值与 PiliPlus `colorThemeTypes` 逐项对齐。
  */
 private fun AppearanceAccentColor.seedColor(): Color = when (this) {
-    AppearanceAccentColor.SYSTEM -> Color(0xFF4285F4)
+    AppearanceAccentColor.SYSTEM -> Color(0xFF5CB67B)
     AppearanceAccentColor.DEFAULT_GREEN -> Color(0xFF5CB67B)
     AppearanceAccentColor.PINK_ROSE -> Color(0xFFFF7299)
     AppearanceAccentColor.RED -> Color(0xFFF44336)

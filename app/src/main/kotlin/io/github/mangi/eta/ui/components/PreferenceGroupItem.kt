@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.github.mangi.eta.ui.m3.CardDefaults
 import io.github.mangi.eta.ui.flat.squircleSurface
-import top.yukonga.miuix.kmp.theme.LocalContentColor
+import io.github.mangi.eta.ui.m3.LocalContentColor
 import io.github.mangi.eta.ui.m3.MiuixTheme
 
 /** 长列表保持逐项组合，仅对分组首尾绘制分组卡片标准圆角，避免将大量动态行塞入单个容器。 */

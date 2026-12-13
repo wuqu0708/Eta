@@ -74,16 +74,16 @@ import io.github.mangi.eta.ui.m3.SmallTitle
 import io.github.mangi.eta.ui.m3.Text
 import io.github.mangi.eta.ui.m3.TextButton
 import io.github.mangi.eta.ui.m3.TextField
-import top.yukonga.miuix.kmp.basic.rememberTopAppBarState
-import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
+import io.github.mangi.eta.ui.m3.rememberTopAppBarState
+import io.github.mangi.eta.ui.m3.rememberLayerBackdrop
 import io.github.mangi.eta.ui.m3.GlassDialog
-import top.yukonga.miuix.kmp.glass.GlassSegmentedTabRow
-import top.yukonga.miuix.kmp.glass.GlassTopAppBarDefaults
+import io.github.mangi.eta.ui.m3.GlassSegmentedTabRow
+import io.github.mangi.eta.ui.m3.GlassTopAppBarDefaults
 import io.github.mangi.eta.ui.m3.SwitchPreference
 import io.github.mangi.eta.ui.m3.MiuixTheme
-import top.yukonga.miuix.kmp.utils.overScrollVertical
-import top.yukonga.miuix.kmp.utils.scrollEndHaptic
-import top.yukonga.miuix.kmp.utils.springAnimateToPage
+import io.github.mangi.eta.ui.m3.overScrollVertical
+import io.github.mangi.eta.ui.m3.scrollEndHaptic
+import io.github.mangi.eta.ui.m3.springAnimateToPage
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 

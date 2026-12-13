@@ -59,11 +59,11 @@ import io.github.mangi.eta.ui.m3.ButtonDefaults
 import io.github.mangi.eta.ui.m3.Icon
 import io.github.mangi.eta.ui.m3.Text
 import top.yukonga.miuix.kmp.glass.GlassPopupAnchor
-import top.yukonga.miuix.kmp.glass.GlassPopupSizing
-import top.yukonga.miuix.kmp.glass.GlassTransformPopup
-import top.yukonga.miuix.kmp.glass.glassPopupAnchor
-import top.yukonga.miuix.kmp.glass.glassPopupAnchorContent
-import top.yukonga.miuix.kmp.glass.rememberGlassPopupAnchor
+import io.github.mangi.eta.ui.m3.GlassPopupSizing
+import io.github.mangi.eta.ui.m3.GlassTransformPopup
+import io.github.mangi.eta.ui.m3.glassPopupAnchor
+import io.github.mangi.eta.ui.m3.glassPopupAnchorContent
+import io.github.mangi.eta.ui.m3.rememberGlassPopupAnchor
 import io.github.mangi.eta.ui.m3.TextButton
 import io.github.mangi.eta.ui.flat.squircleBorder
 import io.github.mangi.eta.ui.flat.squircleSurface

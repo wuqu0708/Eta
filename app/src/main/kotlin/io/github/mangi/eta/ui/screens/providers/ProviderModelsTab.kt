@@ -110,18 +110,18 @@ import io.github.mangi.eta.ui.m3.SmallTitle
 import androidx.compose.material3.Switch
 import io.github.mangi.eta.ui.m3.Text
 import io.github.mangi.eta.ui.m3.TextButton
-import top.yukonga.miuix.kmp.blur.Backdrop
+import io.github.mangi.eta.ui.m3.Backdrop
 import io.github.mangi.eta.ui.m3.GlassDialog
-import top.yukonga.miuix.kmp.glass.GlassFloatingToolbar
-import top.yukonga.miuix.kmp.glass.GlassFloatingToolbarDefaults
+import io.github.mangi.eta.ui.m3.GlassFloatingToolbar
+import io.github.mangi.eta.ui.m3.GlassFloatingToolbarDefaults
 import io.github.mangi.eta.ui.m3.GlassTextField
 import io.github.mangi.eta.ui.flat.MiuixIcons
 import io.github.mangi.eta.ui.flat.Tune
 import io.github.mangi.eta.ui.flat.rememberSymbolPainter
 import io.github.mangi.eta.ui.m3.ArrowPreference
 import io.github.mangi.eta.ui.m3.MiuixTheme
-import top.yukonga.miuix.kmp.utils.overScrollVertical
-import top.yukonga.miuix.kmp.utils.scrollEndHaptic
+import io.github.mangi.eta.ui.m3.overScrollVertical
+import io.github.mangi.eta.ui.m3.scrollEndHaptic
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 

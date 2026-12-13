@@ -54,7 +54,7 @@ import io.github.mangi.eta.ui.app.AgentAppTheme
 import kotlin.concurrent.thread
 import kotlin.math.hypot
 import kotlin.math.max
-import top.yukonga.miuix.kmp.squircle.LocalSquircleEnabled
+import io.github.mangi.eta.ui.m3.LocalSquircleEnabled
 
 /**
  * 托管 Agent Runtime 运行期的系统浮窗：

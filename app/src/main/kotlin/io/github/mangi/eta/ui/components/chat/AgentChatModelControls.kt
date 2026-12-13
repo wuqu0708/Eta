@@ -17,9 +17,9 @@ import io.github.mangi.eta.ui.model.formatContextUsage
 import androidx.compose.material3.CircularProgressIndicator
 import io.github.mangi.eta.ui.m3.IconButton
 import top.yukonga.miuix.kmp.basic.ProgressIndicatorDefaults
-import top.yukonga.miuix.kmp.glass.glassPopupAnchor
-import top.yukonga.miuix.kmp.glass.glassPopupAnchorContent
-import top.yukonga.miuix.kmp.glass.rememberGlassPopupAnchor
+import io.github.mangi.eta.ui.m3.glassPopupAnchor
+import io.github.mangi.eta.ui.m3.glassPopupAnchorContent
+import io.github.mangi.eta.ui.m3.rememberGlassPopupAnchor
 import io.github.mangi.eta.ui.m3.MiuixTheme
 import io.github.mangi.eta.ui.components.StatusError
 import io.github.mangi.eta.ui.components.StatusWarning

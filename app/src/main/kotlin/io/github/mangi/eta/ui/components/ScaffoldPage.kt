@@ -30,10 +30,10 @@ import kotlinx.coroutines.delay
 import io.github.mangi.eta.ui.m3.MiuixScrollBehavior
 import androidx.compose.material3.Scaffold
 import io.github.mangi.eta.ui.m3.ScrollBehavior
-import top.yukonga.miuix.kmp.blur.Backdrop
+import io.github.mangi.eta.ui.m3.Backdrop
 import io.github.mangi.eta.ui.m3.MiuixTheme
-import top.yukonga.miuix.kmp.utils.overScrollVertical
-import top.yukonga.miuix.kmp.utils.scrollEndHaptic
+import io.github.mangi.eta.ui.m3.overScrollVertical
+import io.github.mangi.eta.ui.m3.scrollEndHaptic
 
 /**
  * 二级列表页的统一 OS4 玻璃骨架：手机折叠大标题、宽屏固定小标题、GlassTopAppBar、

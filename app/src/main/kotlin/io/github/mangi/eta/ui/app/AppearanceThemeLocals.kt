@@ -6,7 +6,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.Density
 import io.github.mangi.eta.data.model.AppearanceSettings
 import io.github.mangi.eta.ui.components.TopLayerState
-import top.yukonga.miuix.kmp.blur.Backdrop
+import io.github.mangi.eta.ui.m3.Backdrop
 
 internal val LocalAppearanceSettings = compositionLocalOf { AppearanceSettings() }
 internal val LocalResolvedDarkMode = compositionLocalOf { false }
