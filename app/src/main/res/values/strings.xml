@@ -1564,6 +1564,8 @@
   <string name="subagent_usage_output">Out %1$s</string>
   <string name="subagent_settings_group_general">General &amp; Model</string>
   <string name="subagent_settings_enable">Enable Subagent</string>
+  <string name="subagent_settings_dual_model">Dual-Model Collaboration</string>
+  <string name="subagent_settings_dual_model_summary">Main model plans and verifies; the subagent model executes step by step</string>
   <string name="subagent_settings_model">Subagent model</string>
   <string name="subagent_settings_follow_primary">Follow main model</string>
   <string name="subagent_settings_follow_primary_named">Follow main model (%1$s)</string>

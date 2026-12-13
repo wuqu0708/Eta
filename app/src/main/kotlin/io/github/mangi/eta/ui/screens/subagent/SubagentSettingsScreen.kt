@@ -46,6 +46,11 @@ internal fun SubagentSettingsScreen(
     var subagentEnabled by remember(agentPrefs) {
         mutableStateOf(agentPrefs?.getBoolean(Prefs.Keys.AGENT_SUBAGENT_ENABLED, defaultEnabled) ?: defaultEnabled)
     }
+    // 二改：规划-执行双模型协作开关。
+    val defaultDualModel = Prefs.Keys.BOOLEAN_DEFAULTS.getValue(Prefs.Keys.AGENT_DUAL_MODEL_ENABLED)
+    var dualModelEnabled by remember(agentPrefs) {
+        mutableStateOf(agentPrefs?.getBoolean(Prefs.Keys.AGENT_DUAL_MODEL_ENABLED, defaultDualModel) ?: defaultDualModel)
+    }
 
     val providers by ProviderRepository.providersFlow().collectAsStateWithLifecycle(initialValue = emptyList())
     val primaryProviderId by RuntimeConfigRepository.selectedProviderIdFlow().collectAsStateWithLifecycle(initialValue = null)
@@ -135,6 +140,17 @@ internal fun SubagentSettingsScreen(
         }
     }
 
+    val onToggleDualModel: (Boolean) -> Unit = { checked ->
+        val targetPrefs = agentPrefs
+        if (targetPrefs != null && targetPrefs.edit().putBoolean(Prefs.Keys.AGENT_DUAL_MODEL_ENABLED, checked).commit()) {
+            dualModelEnabled = checked
+            Prefs.reconcileAgentPreferences(EtaApp.serviceInstance)
+            scope.launch {
+                RuntimeConfigRepository.syncToRemotePreferences(EtaApp.serviceInstance)
+            }
+        }
+    }
+
     val onSelectModel: (String?) -> Unit = { modelId ->
         showModelSheet = false
         val target = (modelId?.takeIf { it.isNotBlank() }?.let { providers.enabledModel(it) })
@@ -207,6 +223,13 @@ internal fun SubagentSettingsScreen(
                     summary = modelSummary,
                     enabled = subagentEnabled,
                     onClick = { showModelSheet = true },
+                )
+                SwitchPreference(
+                    title = stringResource(R.string.subagent_settings_dual_model),
+                    summary = stringResource(R.string.subagent_settings_dual_model_summary),
+                    checked = dualModelEnabled,
+                    enabled = subagentEnabled && agentPrefs != null,
+                    onCheckedChange = onToggleDualModel,
                 )
                 if (effortOptions.size > 1) {
                     GlassDropdownPreference(

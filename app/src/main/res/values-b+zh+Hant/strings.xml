@@ -1436,6 +1436,8 @@
   <string name="subagent_usage_output">輸出 %1$s</string>
   <string name="subagent_settings_group_general">一般與模型</string>
   <string name="subagent_settings_enable">啟用 Subagent</string>
+  <string name="subagent_settings_dual_model">雙模型協作</string>
+  <string name="subagent_settings_dual_model_summary">主模型負責出方案與驗收，子模型按方案執行落實</string>
   <string name="subagent_settings_model">Subagent 模型</string>
   <string name="subagent_settings_follow_primary">跟隨主模型</string>
   <string name="subagent_settings_follow_primary_named">跟隨主模型 (%1$s)</string>

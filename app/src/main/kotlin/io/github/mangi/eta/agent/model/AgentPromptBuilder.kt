@@ -6,6 +6,7 @@ import io.github.mangi.eta.agent.model.provider.AgentModelClient
 import io.github.mangi.eta.agent.roleplay.RoleplayRunContext
 import io.github.mangi.eta.agent.skill.SkillContext
 import io.github.mangi.eta.agent.terminal.TerminalExecutionContext
+import io.github.mangi.eta.config.Prefs
 import org.json.JSONObject
 
 /** 组装每次 run 的系统约束、历史与当前用户输入。 */
@@ -188,6 +189,22 @@ internal object AgentPromptBuilder {
                         "多个互不依赖的子任务应在同一轮一并发出多个 subagent 调用，由 Runtime 自动并发调度；" +
                         "简单直接的单步查询优先直接调用对应工具，不必绕经 subagent。" +
                         "新建时可通过 name 指定简短语义名称（如 crash-log、ui-fixer），后续需在其已有上下文上继续追问或推进时直接将该名称（或默认的 agent-1）传入 resume；收到汇总结果后由你向用户统一作答。",
+                ),
+            )
+        }
+        // 二改：规划-执行双模型协作。主模型负责出方案与验收，执行模型按方案落地。
+        if (config.subagentTools && config.dualModelCollab) {
+            add(
+                AgentMessage.system(
+                    "【双模型协作模式已开启】你负责规划与验收，执行模型负责落地，两者分工不可混淆。" +
+                        "\n\n【你的职责】只做三件事：定位问题、写出可执行方案、验收执行结果。你不直接改代码或跑命令。" +
+                        "\n【方案必须自含】执行模型看不到本对话，所以派发时方案要写全：涉及的文件路径、" +
+                        "具体改法（哪里改成什么）、边界条件、验证方式。不要写「如上」「按之前的思路」这类指代。" +
+                        "\n【一次一个方案】把整块改动写成一个完整方案交给执行模型，不要拆成多次碎片派发，" +
+                        "碎片派发会让执行模型反复试错。" +
+                        "\n【验收要严】执行模型交付后，检查是否真的改到了点上：有没有漏改、有没有改错文件、" +
+                        "有没有引入新问题。不合格就带着具体缺口重派一次，连续两次不合格就自己接手。" +
+                        "\n【何时不协作】单步查询、一句话回答、只需一次工具调用的简单任务，直接自己做，不必走协作流程。",
                 ),
             )
         }
