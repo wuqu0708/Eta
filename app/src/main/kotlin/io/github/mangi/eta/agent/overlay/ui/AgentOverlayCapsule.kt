@@ -363,6 +363,7 @@ internal fun AgentOverlayCapsule(
                         supplementMode = supplementMode,
                         supplementText = supplementText,
                         virtualDisplay = virtualDisplay,
+                        showStageSection = showStageSection,
                         onHeaderClick = {
                             if (supplementMode) {
                                 leaveSupplementMode { onToggleExpanded() }
@@ -616,6 +617,7 @@ private fun ExpandedStagePanel(
     supplementMode: Boolean,
     supplementText: TextFieldState,
     virtualDisplay: VirtualDisplaySnapshot,
+    showStageSection: Boolean,
     onHeaderClick: () -> Unit,
     onEnterSupplement: () -> Unit,
     onCancelSupplement: () -> Unit,
