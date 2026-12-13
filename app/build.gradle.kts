@@ -81,10 +81,10 @@ android {
             )
         }
         // 二改扁平版：独立 applicationId，可与官方 Eta、其他二改变体同时安装，互不覆盖。
-        create("flatnext") {
+        create("flash") {
             initWith(getByName("release"))
-            applicationIdSuffix = ".flatnext"
-            versionNameSuffix = "-flatnext" + buildMetadataSuffix
+            applicationIdSuffix = ".flash"
+            versionNameSuffix = "-flash" + buildMetadataSuffix
             matchingFallbacks += listOf("release")
         }
     }

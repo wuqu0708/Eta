@@ -1,13 +1,13 @@
-name: FlatNext Build
+name: Flash Build
 
-# 二改扁平版构建：在官方 runner 上编译 io.github.mangi.eta.flatnext。
+# 二改扁平版构建：在官方 runner 上编译 io.github.mangi.eta.flash。
 # 手机本地构建受限于内存（R8 阶段易被 OOM Killer 干掉），这里放到 CI 更稳。
 on:
   push:
     branches:
       - main
     tags:
-      - "flatnext-v*"
+      - "flash-v*"
   workflow_dispatch:
     inputs:
       ref:
@@ -20,12 +20,12 @@ permissions:
   actions: write
 
 concurrency:
-  group: flatnext-build-${{ github.ref }}
+  group: flash-build-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
-    name: 构建扁平版 APK
+    name: 构建 Flash APK
     runs-on: ubuntu-latest
     timeout-minutes: 50
 
@@ -57,7 +57,7 @@ jobs:
             | base64 --decode \
             > "$RUNNER_TEMP/eta-release.jks"
 
-      - name: 构建 FlatNext APK
+      - name: 构建 Flash APK
         env:
           ETA_RELEASE_STORE_FILE: ${{ runner.temp }}/eta-release.jks
           ETA_RELEASE_STORE_PASSWORD: ${{ secrets.ETA_RELEASE_STORE_PASSWORD }}
@@ -69,7 +69,7 @@ jobs:
 
       - name: 校验签名证书指纹
         run: |
-          APK=$(ls app/build/outputs/apk/flatnext/*.apk | head -1)
+          APK=$(ls app/build/outputs/apk/flash/*.apk | head -1)
           echo "产物：$APK"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" \
             | tee /tmp/certs.txt
@@ -86,19 +86,19 @@ jobs:
       - name: 上传 APK
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
-          name: Eta-flatnext-apk
-          path: app/build/outputs/apk/flatnext/*.apk
+          name: Eta-flash-apk
+          path: app/build/outputs/apk/flash/*.apk
           if-no-files-found: error
           retention-days: 14
 
       - name: 发布到 Releases
-        if: startsWith(github.ref, 'refs/tags/flatnext-v')
+        if: startsWith(github.ref, 'refs/tags/flash-v')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="${GITHUB_REF_NAME}"
-          APK=$(ls app/build/outputs/apk/flatnext/*.apk | head -1)
+          APK=$(ls app/build/outputs/apk/flash/*.apk | head -1)
           gh release create "$TAG" "$APK" \
-            --title "Eta FlatNext $TAG" \
-            --notes "基于官方 Mangi-11/Eta 的扁平化二改版（包名 io.github.mangi.eta.flatnext）。" \
+            --title "Eta Flash $TAG" \
+            --notes "基于官方 Mangi-11/Eta 的扁平化二改版（包名 io.github.mangi.eta.flash）。" \
             --draft
