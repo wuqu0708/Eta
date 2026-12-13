@@ -375,7 +375,7 @@ internal class AgentLoop(
                 }
                 if (awaitingQuestion != null) {
                     if (purpose.allowsTools) context.compact(final = true)
-                    val summary = assistantMessage.optString("content").trim().ifBlank {
+                    val summary = assistantMessage.textContent.trim().ifBlank {
                         UserQuestionToolExecutor.awaitingSelectionFallbackText(awaitingQuestion.result.command!!)
                     }
                     onEvent(AgentEvent.RunFinished(round = round, contentChars = summary.length))
