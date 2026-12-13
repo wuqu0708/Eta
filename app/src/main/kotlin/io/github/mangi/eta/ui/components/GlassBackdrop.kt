@@ -92,16 +92,23 @@ internal fun currentGlassOverlayBackdrop(): Backdrop? =
     LocalGlassSceneBackdrop.current ?: LocalGlassPageBackdrop.current
 
 /**
- * 玻璃弹窗 / 底部抽屉内输入框与嵌套容器的通透底色：直接复用 `GlassTextFieldDefaults`
- * 的背景色，自动对齐浅/深色与动态取色下的对比度。
+ * 弹窗内输入框底色（二改）。
+ *
+ * 原实现直接复用 `GlassTextFieldDefaults` 的半透明通透底色，扁平模式下会透出下层内容。
+ * 这里改为不透明的 Material 纯色卡片底，观感对齐 PiliPlus 的输入框。
  */
 @Composable
 internal fun glassOverlayFieldBackgroundColor(): Color =
-    GlassTextFieldDefaults.textFieldColors().backgroundColor
+    MiuixTheme.colorScheme.surfaceContainerHigh
 
+/**
+ * 弹窗内输入框配色（二改）：底色纯色不透明，不透出下层内容。
+ */
 @Composable
 internal fun glassOverlayTextFieldColors(): TextFieldColors =
-    GlassTextFieldDefaults.textFieldColors()
+    GlassTextFieldDefaults.textFieldColors().copy(
+        backgroundColor = MiuixTheme.colorScheme.surfaceContainerHigh,
+    )
 
 
 /**

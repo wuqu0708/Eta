@@ -30,6 +30,7 @@ import io.github.mangi.eta.ui.components.captureGlassBackdrop
 import io.github.mangi.eta.ui.components.rememberGlassBackdrop
 import kotlinx.coroutines.delay
 import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.squircle.LocalSquircleEnabled
 import top.yukonga.miuix.kmp.theme.ColorSchemeMode
 import top.yukonga.miuix.kmp.theme.Colors
 import top.yukonga.miuix.kmp.theme.LocalContentColor
@@ -97,6 +98,8 @@ fun AgentAppTheme(
                 LocalResolvedDarkMode provides isDark,
                 LocalPlatformDensity provides baseDensity,
                 LocalDensity provides appDensity,
+                // 二改：关闭 miuix 超椭圆，改用 Material 圆角，视觉对齐 PiliPlus。
+                LocalSquircleEnabled provides false,
             ) {
                 if (provideGlassHost) {
                     val surfaceColor = themedColors.surface
@@ -249,13 +252,30 @@ private fun AppearancePaletteStyle.toMiuixPaletteStyle(): ThemePaletteStyle = wh
     AppearancePaletteStyle.CMF -> ThemePaletteStyle.Cmf
 }
 
+/**
+ * 强调色种子（二改）：色值与 PiliPlus `colorThemeTypes` 逐项对齐。
+ *
+ * PiliPlus 默认绿 0xFF5CB67B；粉红 0xFFFF7299；其余取 Material 标准色。
+ */
 private fun AppearanceAccentColor.seedColor(): Color = when (this) {
-    AppearanceAccentColor.SYSTEM, AppearanceAccentColor.BLUE -> Color(0xFF4285F4)
-    AppearanceAccentColor.PURPLE -> Color(0xFF7C4DFF)
-    AppearanceAccentColor.PINK -> Color(0xFFE91E63)
-    AppearanceAccentColor.RED -> Color(0xFFEA4335)
-    AppearanceAccentColor.ORANGE -> Color(0xFFFF5722)
-    AppearanceAccentColor.YELLOW -> Color(0xFFFBBC04)
-    AppearanceAccentColor.GREEN -> Color(0xFF34A853)
-    AppearanceAccentColor.TEAL -> Color(0xFF00BCD4)
+    AppearanceAccentColor.SYSTEM -> Color(0xFF4285F4)
+    AppearanceAccentColor.DEFAULT_GREEN -> Color(0xFF5CB67B)
+    AppearanceAccentColor.PINK_ROSE -> Color(0xFFFF7299)
+    AppearanceAccentColor.RED -> Color(0xFFF44336)
+    AppearanceAccentColor.ORANGE -> Color(0xFFFF9800)
+    AppearanceAccentColor.AMBER -> Color(0xFFFFC107)
+    AppearanceAccentColor.YELLOW -> Color(0xFFFFEB3B)
+    AppearanceAccentColor.LIME -> Color(0xFFCDDC39)
+    AppearanceAccentColor.LIGHT_GREEN -> Color(0xFF8BC34A)
+    AppearanceAccentColor.GREEN -> Color(0xFF4CAF50)
+    AppearanceAccentColor.TEAL -> Color(0xFF009688)
+    AppearanceAccentColor.CYAN -> Color(0xFF00BCD4)
+    AppearanceAccentColor.LIGHT_BLUE -> Color(0xFF03A9F4)
+    AppearanceAccentColor.BLUE -> Color(0xFF2196F3)
+    AppearanceAccentColor.INDIGO -> Color(0xFF3F51B5)
+    AppearanceAccentColor.PURPLE -> Color(0xFF9C27B0)
+    AppearanceAccentColor.DEEP_PURPLE -> Color(0xFF673AB7)
+    AppearanceAccentColor.BLUE_GREY -> Color(0xFF607D8B)
+    AppearanceAccentColor.BROWN -> Color(0xFF795548)
+    AppearanceAccentColor.GREY -> Color(0xFF9E9E9E)
 }

@@ -57,16 +57,33 @@ enum class AppearancePaletteStyle(val persistedValue: String) {
 }
 
 @Serializable
+/**
+ * 强调色（二改）。
+ *
+ * 色板与取值对齐 PiliPlus 的 `colorThemeTypes`：默认绿 5CB67B 起，共 19 个预设，
+ * 顺序与色值与 PiliPlus 保持一致，便于两边切换时观感统一。
+ */
 enum class AppearanceAccentColor(val persistedValue: String) {
     SYSTEM("system"),
-    BLUE("blue"),
-    PURPLE("purple"),
-    PINK("pink"),
+    DEFAULT_GREEN("default_green"),
+    PINK_ROSE("pink_rose"),
     RED("red"),
     ORANGE("orange"),
+    AMBER("amber"),
     YELLOW("yellow"),
+    LIME("lime"),
+    LIGHT_GREEN("light_green"),
     GREEN("green"),
-    TEAL("teal");
+    TEAL("teal"),
+    CYAN("cyan"),
+    LIGHT_BLUE("light_blue"),
+    BLUE("blue"),
+    INDIGO("indigo"),
+    PURPLE("purple"),
+    DEEP_PURPLE("deep_purple"),
+    BLUE_GREY("blue_grey"),
+    BROWN("brown"),
+    GREY("grey");
 
     companion object {
         fun fromPersistedValue(value: String?): AppearanceAccentColor =
