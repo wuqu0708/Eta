@@ -65,7 +65,7 @@ jobs:
           ETA_RELEASE_KEY_PASSWORD: ${{ secrets.ETA_RELEASE_KEY_PASSWORD }}
         run: |
           ./gradlew --no-daemon --no-configuration-cache \
-            :app:assembleFlatnext
+            :app:assembleFlash
 
       - name: 校验签名证书指纹
         run: |
