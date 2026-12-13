@@ -60,7 +60,7 @@ import top.yukonga.miuix.kmp.icon.symbol.Lock
 import top.yukonga.miuix.kmp.icon.symbol.More
 import top.yukonga.miuix.kmp.icon.symbol.NextForward
 import top.yukonga.miuix.kmp.icon.symbol.Refresh
-import top.yukonga.miuix.kmp.squircle.squircleSurface
+import io.github.mangi.eta.ui.flat.squircleSurface
 import top.yukonga.miuix.kmp.symbol.VariableSymbol
 import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
 import top.yukonga.miuix.kmp.theme.MiuixTheme

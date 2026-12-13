@@ -69,7 +69,7 @@ import top.yukonga.miuix.kmp.icon.symbol.AddFolder
 import top.yukonga.miuix.kmp.icon.symbol.ChevronForward
 import top.yukonga.miuix.kmp.icon.symbol.Folder
 import top.yukonga.miuix.kmp.icon.symbol.Remove2
-import top.yukonga.miuix.kmp.squircle.squircleSurface
+import io.github.mangi.eta.ui.flat.squircleSurface
 import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 

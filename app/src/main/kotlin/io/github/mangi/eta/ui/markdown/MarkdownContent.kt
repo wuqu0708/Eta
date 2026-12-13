@@ -74,9 +74,9 @@ import top.yukonga.miuix.kmp.icon.symbol.Info
 import top.yukonga.miuix.kmp.icon.symbol.Ok
 import top.yukonga.miuix.kmp.icon.symbol.QuickNotes
 import top.yukonga.miuix.kmp.icon.symbol.Report
-import top.yukonga.miuix.kmp.squircle.squircleBorder
-import top.yukonga.miuix.kmp.squircle.squircleClip
-import top.yukonga.miuix.kmp.squircle.squircleSurface
+import io.github.mangi.eta.ui.flat.squircleBorder
+import io.github.mangi.eta.ui.flat.squircleClip
+import io.github.mangi.eta.ui.flat.squircleSurface
 import top.yukonga.miuix.kmp.symbol.VariableSymbol
 import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
 import top.yukonga.miuix.kmp.theme.MiuixTheme

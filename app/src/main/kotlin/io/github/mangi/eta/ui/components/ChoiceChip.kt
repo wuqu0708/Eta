@@ -14,7 +14,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.squircle.squircleSurface
+import io.github.mangi.eta.ui.flat.squircleSurface
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 /**

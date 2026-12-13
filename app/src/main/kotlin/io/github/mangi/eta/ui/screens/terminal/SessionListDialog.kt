@@ -31,7 +31,7 @@ import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Close1
 import top.yukonga.miuix.kmp.icon.symbol.Refresh
-import top.yukonga.miuix.kmp.squircle.squircleBackground
+import io.github.mangi.eta.ui.flat.squircleBackground
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Immutable

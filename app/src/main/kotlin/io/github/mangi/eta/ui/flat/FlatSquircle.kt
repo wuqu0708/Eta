@@ -1,0 +1,74 @@
+package io.github.mangi.eta.ui.flat
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.shape.CornerBasedShape
+
+/**
+ * 超椭圆（squircle）的 Material 圆角替代实现（二改）。
+ *
+ * miuix 的 `squircleSurface` / `squircleBackground` / `squircleBorder` 会走 RuntimeShader
+ * 绘制真·超椭圆，是「米 UI 味」最明显的来源，而且 `LocalSquircleEnabled` 关不掉它们。
+ *
+ * 这里提供**同名同签名**的实现，内部改用 Compose 标准 [RoundedCornerShape]：
+ * 只需把调用方的 import 从 `top.yukonga.miuix.kmp.squircle.*` 换成 `io.github.mangi.eta.ui.flat.*`，
+ * 122 处调用点一个字都不用改，视觉立刻变成 PiliPlus 那种规整圆角。
+ *
+ * 相比超椭圆还有性能收益：不再每帧走 SDF shader 计算。
+ */
+
+/** 与 miuix 同名的圆角形状构造，供需要 Shape 的调用点使用。 */
+internal fun flatRounded(cornerRadius: Dp): CornerBasedShape = RoundedCornerShape(cornerRadius)
+
+private fun flatShape(radius: Dp) = RoundedCornerShape(radius)
+
+/**
+ * 纯色填充 + 圆角裁剪，对应 miuix `squircleSurface(color, cornerRadius)`。
+ */
+@Composable
+internal fun Modifier.squircleSurface(
+    color: Color,
+    cornerRadius: Dp,
+    @Suppress("UNUSED_PARAMETER") smoothFactor: Float = 1f,
+): Modifier = this
+    .clip(flatShape(cornerRadius))
+    .background(color)
+
+/**
+ * 纯色背景，对应 miuix `squircleBackground(color, cornerRadius)`。
+ */
+@Composable
+internal fun Modifier.squircleBackground(
+    color: Color,
+    cornerRadius: Dp,
+    @Suppress("UNUSED_PARAMETER") smoothFactor: Float = 1f,
+): Modifier = this
+    .clip(flatShape(cornerRadius))
+    .background(color)
+
+/**
+ * 描边，对应 miuix `squircleBorder(width, color, cornerRadius)`。
+ */
+@Composable
+internal fun Modifier.squircleBorder(
+    width: Dp,
+    color: Color,
+    cornerRadius: Dp,
+    @Suppress("UNUSED_PARAMETER") smoothFactor: Float = 1f,
+): Modifier = this.border(width, color, flatShape(cornerRadius))
+
+/**
+ * 圆角裁剪，对应 miuix `squircleClip(cornerRadius)`。
+ */
+@Composable
+internal fun Modifier.squircleClip(
+    cornerRadius: Dp,
+    @Suppress("UNUSED_PARAMETER") smoothFactor: Float = 1f,
+): Modifier = this.clip(flatShape(cornerRadius))

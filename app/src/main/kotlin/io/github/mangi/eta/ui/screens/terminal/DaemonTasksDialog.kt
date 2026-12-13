@@ -36,7 +36,7 @@ import top.yukonga.miuix.kmp.glass.GlassDialog
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Document
 import top.yukonga.miuix.kmp.icon.symbol.Prohibit
-import top.yukonga.miuix.kmp.squircle.squircleBackground
+import io.github.mangi.eta.ui.flat.squircleBackground
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable

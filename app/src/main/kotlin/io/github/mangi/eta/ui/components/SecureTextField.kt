@@ -22,8 +22,8 @@ import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextFieldColors
 import top.yukonga.miuix.kmp.basic.TextFieldDefaults
-import top.yukonga.miuix.kmp.squircle.squircleBackground
-import top.yukonga.miuix.kmp.squircle.squircleBorder
+import io.github.mangi.eta.ui.flat.squircleBackground
+import io.github.mangi.eta.ui.flat.squircleBorder
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
