@@ -75,6 +75,9 @@ internal class VirtualDisplayStageWindow(
     /** 当前是否处于「贴边全屏」状态，仅用于双击切换判断。 */
     private var fullscreen = false
 
+    /** 当前停靠边：0=未停靠，1=左，2=右。停靠时窗口收成细竖条，不挡视线。 */
+    private var dockedEdge: Int = EDGE_NONE
+
     private fun density() = context.resources.displayMetrics.density
 
     private fun dpToPx(dp: Int): Int = (dp * density()).roundToInt()
@@ -104,10 +107,14 @@ internal class VirtualDisplayStageWindow(
             VirtualDisplayStageFloatContent(
                 snapshot = snapshotState.value,
                 accent = MiuixTheme.colorScheme.primary,
+                dockedEdge = dockedEdge,
                 onDragBy = ::moveBy,
+                onDragSettled = ::onDragSettled,
                 onResizeBy = ::resizeBy,
                 onToggleFullscreen = ::toggleFullscreen,
                 onClose = ::hide,
+                onUndock = ::undock,
+                onReset = ::resetToDefault,
                 onTapCanvas = onTapCanvas,
                 onSwipeCanvas = onSwipeCanvas,
             )
@@ -155,6 +162,62 @@ internal class VirtualDisplayStageWindow(
         val (sw, sh) = screenSize()
         lp.x = (lp.x + dxPx.roundToInt()).coerceIn(0, (sw - lp.width).coerceAtLeast(0))
         lp.y = (lp.y + dyPx.roundToInt()).coerceIn(0, (sh - lp.height).coerceAtLeast(0))
+        runCatching { windowManager.updateViewLayout(view ?: return, lp) }
+        persist()
+    }
+
+    /**
+     * 拖拽结束：若窗口已越过左右边缘阈值，自动收成贴边细竖条（二改）。
+     *
+     * 细条状态下画面不再渲染整帧，只留一个可点按的耳朵，
+     * 点一下即可弹回展开尺寸，避免长期遮挡主屏内容。
+     */
+    private fun onDragSettled() {
+        val lp = params ?: return
+        if (dockedEdge != EDGE_NONE) return
+        val (sw, _) = screenSize()
+        val trigger = dpToPx(DOCK_TRIGGER_DP)
+        val nearLeft = lp.x <= trigger
+        val nearRight = lp.x + lp.width >= sw - trigger
+        if (!nearLeft && !nearRight) return
+
+        // 记住展开态几何，便于点按耳朵时还原
+        prefs.edit()
+            .putInt(KEY_EXPAND_X, lp.x)
+            .putInt(KEY_EXPAND_Y, lp.y)
+            .putInt(KEY_EXPAND_WIDTH, lp.width)
+            .putInt(KEY_EXPAND_HEIGHT, lp.height)
+            .apply()
+
+        dockedEdge = if (nearLeft) EDGE_LEFT else EDGE_RIGHT
+        lp.width = dpToPx(DOCK_WIDTH_DP)
+        lp.height = dpToPx(DOCK_HEIGHT_DP)
+        lp.x = if (nearLeft) 0 else (sw - lp.width).coerceAtLeast(0)
+        runCatching { windowManager.updateViewLayout(view ?: return, lp) }
+    }
+
+    /** 点按贴边耳朵：从细条弹回展开尺寸。 */
+    private fun undock() {
+        val lp = params ?: return
+        if (dockedEdge == EDGE_NONE) return
+        dockedEdge = EDGE_NONE
+        lp.x = prefs.getInt(KEY_EXPAND_X, lp.x)
+        lp.y = prefs.getInt(KEY_EXPAND_Y, lp.y)
+        lp.width = prefs.getInt(KEY_EXPAND_WIDTH, dpToPx(DEFAULT_WIDTH_DP))
+        lp.height = prefs.getInt(KEY_EXPAND_HEIGHT, dpToPx(DEFAULT_HEIGHT_DP))
+        runCatching { windowManager.updateViewLayout(view ?: return, lp) }
+    }
+
+    /** 长按：复位到默认位置与尺寸（二改）。 */
+    private fun resetToDefault() {
+        val lp = params ?: return
+        val (sw, sh) = screenSize()
+        dockedEdge = EDGE_NONE
+        fullscreen = false
+        lp.width = dpToPx(DEFAULT_WIDTH_DP)
+        lp.height = dpToPx(DEFAULT_HEIGHT_DP)
+        lp.x = ((sw - lp.width) / 2f).roundToInt().coerceAtLeast(0)
+        lp.y = dpToPx(DEFAULT_Y_DP).coerceIn(0, (sh - lp.height).coerceAtLeast(0))
         runCatching { windowManager.updateViewLayout(view ?: return, lp) }
         persist()
     }
@@ -214,6 +277,16 @@ internal class VirtualDisplayStageWindow(
         const val DEFAULT_X_DP = 24
         const val MIN_WIDTH_DP = 140
         const val MIN_HEIGHT_DP = 240
+        const val DOCK_TRIGGER_DP = 28
+        const val DOCK_WIDTH_DP = 20
+        const val DOCK_HEIGHT_DP = 58
+        const val EDGE_NONE = 0
+        const val EDGE_LEFT = 1
+        const val EDGE_RIGHT = 2
+        const val KEY_EXPAND_X = "expand_x"
+        const val KEY_EXPAND_Y = "expand_y"
+        const val KEY_EXPAND_WIDTH = "expand_width"
+        const val KEY_EXPAND_HEIGHT = "expand_height"
     }
 }
 
@@ -280,13 +353,37 @@ private suspend fun PointerInputScope.awaitPointerGestureLoop(
 private fun VirtualDisplayStageFloatContent(
     snapshot: VirtualDisplaySnapshot,
     accent: Color,
+    dockedEdge: Int,
     onDragBy: (Float, Float) -> Unit,
+    onDragSettled: () -> Unit,
     onResizeBy: (Float, Float) -> Unit,
     onToggleFullscreen: () -> Unit,
     onClose: () -> Unit,
+    onUndock: () -> Unit,
+    onReset: () -> Unit,
     onTapCanvas: (Float, Float, Boolean) -> Unit,
     onSwipeCanvas: (Float, Float, Float, Float, Int) -> Unit,
 ) {
+    // 贴边细条态：只画一个可点按的耳朵，不渲染画面，避免遮挡主屏。
+    if (dockedEdge != 0) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(RoundedCornerShape(10.dp))
+                .background(accent.copy(alpha = 0.85f))
+                .pointerInput(Unit) { detectTapGestures { onUndock() } },
+            contentAlignment = Alignment.Center,
+        ) {
+            Box(
+                modifier = Modifier
+                    .width(4.dp)
+                    .height(22.dp)
+                    .background(Color.White.copy(alpha = 0.9f), RoundedCornerShape(2.dp)),
+            )
+        }
+        return
+    }
+
     var resizeArmed by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(18.dp)
 
@@ -305,10 +402,16 @@ private fun VirtualDisplayStageFloatContent(
                     .height(26.dp)
                     .background(MiuixTheme.colorScheme.surfaceContainerHigh)
                     .pointerInput(Unit) {
-                        detectTapGestures(onDoubleTap = { onToggleFullscreen() })
+                        detectTapGestures(
+                            onDoubleTap = { onToggleFullscreen() },
+                            onLongPress = { onReset() },
+                        )
                     }
                     .pointerInput(Unit) {
-                        detectDragGestures { change, dragAmount ->
+                        detectDragGestures(
+                            onDragEnd = { onDragSettled() },
+                            onDragCancel = { onDragSettled() },
+                        ) { change, dragAmount ->
                             change.consume()
                             onDragBy(dragAmount.x, dragAmount.y)
                         }
