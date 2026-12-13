@@ -526,12 +526,7 @@ private fun SettingsPageContent(
         }
         item(key = "section_general") {
             SettingsGroupCard {
-                ArrowPreference(
-                    title = stringResource(R.string.appearance_title),
-                    summary = stringResource(R.string.appearance_summary),
-                    onClick = { onNavigate(AppRoute.AppearanceSettings) },
-                    holdDownState = selectedRoute.matchesSettingsEntry(AppRoute.AppearanceSettings),
-                )
+                // 二改：外观与主题页已移除（扁平化固定风格，主题定制无意义）。
                 ArrowPreference(
                     title = stringResource(R.string.speech_settings_title),
                     onClick = { onNavigate(AppRoute.SpeechSettings) },

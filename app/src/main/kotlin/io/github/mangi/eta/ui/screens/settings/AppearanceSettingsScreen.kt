@@ -317,31 +317,6 @@ internal fun AppearanceSettingsScreen(onBack: () -> Unit) {
             }
         }
 
-        item(key = "appearance_navigation") {
-            SmallTitle(text = stringResource(R.string.appearance_group_navigation))
-            Card(
-                modifier = Modifier
-                    .padding(horizontal = 12.dp)
-                    .padding(bottom = 12.dp),
-            ) {
-                SwitchPreference(
-                    title = stringResource(R.string.appearance_swipe_dismiss),
-                    summary = stringResource(R.string.appearance_swipe_dismiss_summary),
-                    checked = appearance.swipeDismissEnabled,
-                    onCheckedChange = { enabled ->
-                        update { current -> current.copy(swipeDismissEnabled = enabled) }
-                    },
-                )
-                SwitchPreference(
-                    title = stringResource(R.string.appearance_predictive_back),
-                    summary = stringResource(R.string.appearance_predictive_back_summary),
-                    checked = appearance.predictiveBackEnabled,
-                    onCheckedChange = { enabled ->
-                        update { current -> current.copy(predictiveBackEnabled = enabled) }
-                    },
-                )
-            }
-        }
     }
 }
 
