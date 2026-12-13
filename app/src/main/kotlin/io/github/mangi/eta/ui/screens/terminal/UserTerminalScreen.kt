@@ -93,6 +93,7 @@ import io.github.mangi.eta.ui.flat.squircleBackground
 import io.github.mangi.eta.ui.flat.VariableSymbol
 import io.github.mangi.eta.ui.flat.rememberSymbolPainter
 import io.github.mangi.eta.ui.m3.MiuixTheme
+import androidx.compose.material3.TextField
 
 /**
  * 用户手动终端：块式输出（命令、输出、退出码），给人用；与 AI 工具调用的任务模型分开。

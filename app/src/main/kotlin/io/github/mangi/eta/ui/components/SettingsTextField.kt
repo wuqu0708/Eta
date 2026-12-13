@@ -19,6 +19,7 @@ import io.github.mangi.eta.ui.flat.MiuixIcons
 import io.github.mangi.eta.ui.flat.Hide
 import io.github.mangi.eta.ui.flat.Show
 import io.github.mangi.eta.ui.flat.rememberSymbolPainter
+import androidx.compose.material3.TextField
 
 @Composable
 internal fun SettingsTextField(

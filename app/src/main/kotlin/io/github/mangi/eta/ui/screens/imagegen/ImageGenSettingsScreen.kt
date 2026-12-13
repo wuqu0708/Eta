@@ -70,6 +70,7 @@ import io.github.mangi.eta.ui.flat.rememberSymbolPainter
 import io.github.mangi.eta.ui.m3.MiuixTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.material3.TextField
 
 @Composable
 internal fun ImageGenSettingsScreen(
