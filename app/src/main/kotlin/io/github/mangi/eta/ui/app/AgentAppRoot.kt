@@ -75,7 +75,6 @@ import io.github.mangi.eta.data.model.Project
 import io.github.mangi.eta.data.repository.RuntimeConfigRepository
 import io.github.mangi.eta.ui.IncomingShareRequest
 import io.github.mangi.eta.ui.screens.settings.SettingsScreen
-import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.ChatImagePreviewHost
 import io.github.mangi.eta.ui.components.DialogActions
 import io.github.mangi.eta.ui.components.LocalChatImagePreviewer

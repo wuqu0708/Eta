@@ -55,7 +55,6 @@ import io.github.mangi.eta.data.provider.OfficialModelCatalog
 import io.github.mangi.eta.data.repository.ProviderRepository
 import io.github.mangi.eta.data.repository.catalog.RemoteModelFetcher
 import io.github.mangi.eta.data.repository.RuntimeConfigRepository
-import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.DialogActions
 import io.github.mangi.eta.ui.components.PageBottomSpacer
 import io.github.mangi.eta.ui.components.PageScaffold

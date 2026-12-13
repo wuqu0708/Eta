@@ -53,7 +53,6 @@ import io.github.mangi.eta.agent.mcp.server.McpServerHostSettings
 import io.github.mangi.eta.agent.mcp.server.McpServerHostSettingsRepository
 import io.github.mangi.eta.agent.mcp.server.McpServerToolBridge
 import io.github.mangi.eta.ui.app.rememberLocalNetworkPermissionRequest
-import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.DialogActions
 import io.github.mangi.eta.ui.components.ScaffoldPage
 import io.github.mangi.eta.ui.components.TopLayer

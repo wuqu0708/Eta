@@ -87,7 +87,6 @@ import io.github.mangi.eta.data.provider.supportsModelProtocolOverride
 import io.github.mangi.eta.data.repository.ModelRepository
 import io.github.mangi.eta.data.repository.catalog.RemoteModelFetcher
 import io.github.mangi.eta.data.repository.RuntimeConfigRepository
-import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.ChoiceChip
 import io.github.mangi.eta.ui.components.DecimalDigits
 import io.github.mangi.eta.ui.components.DialogActions
