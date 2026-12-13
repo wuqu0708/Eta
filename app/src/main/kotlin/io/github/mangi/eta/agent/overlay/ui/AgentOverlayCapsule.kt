@@ -229,7 +229,8 @@ internal fun AgentOverlayCapsule(
         )
     }
 
-    val surfaceBg = MiuixTheme.colorScheme.surfaceContainer.copy(alpha = 0.96f)
+    // 二改：扁平模式——胶囊底色完全不透明，不透出下层内容。
+    val surfaceBg = MiuixTheme.colorScheme.surfaceContainer
     val borderBase = MiuixTheme.colorScheme.onSurface.copy(alpha = 0.09f)
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -289,10 +290,9 @@ internal fun AgentOverlayCapsule(
                         spatialState.anchor is OverlayAnchor.TopCenter && exp < 0.1f -> TransformOrigin(0.5f, 0f)
                         else -> TransformOrigin(0.5f, 0.5f)
                     }
-                    val elevationDp = lerp(10.dp, 3.dp, peek)
-                    shadowElevation = elevationDp.toPx()
-                    ambientShadowColor = accent
-                    spotShadowColor = accent
+                    // 二改：扁平模式——去掉投影。原实现用 accent 作阴影色，
+                    // 会在胶囊四周产生一圈彩色光晕，观感偏"玻璃/霓虹"。
+                    shadowElevation = 0f
                     shape = vesselShape
                     clip = true
                 }

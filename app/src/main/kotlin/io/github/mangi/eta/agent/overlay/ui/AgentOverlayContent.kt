@@ -82,6 +82,7 @@ import androidx.compose.ui.unit.sp
 import io.github.mangi.eta.ui.markdown.MarkdownTone
 import io.github.mangi.eta.ui.markdown.StaticMarkdown
 import io.github.mangi.eta.R
+import io.github.mangi.eta.ui.app.FLAT_UI
 import io.github.mangi.eta.agent.virtualdisplay.VirtualDisplaySnapshot
 import kotlinx.coroutines.delay
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
@@ -147,6 +148,8 @@ internal fun AgentOverlayGlow(
         VirtualDisplayMaterializeOverlay(snapshot = virtualDisplay, corners = corners)
         return
     }
+    // 二改：扁平模式不画四边流光。这是典型的霓虹/玻璃观感，与 PiliPlus 纯色风格冲突。
+    if (FLAT_UI) return
     // 后台虚拟屏激活时，物理屏幕属于用户，不绘制四边流光。
     if (virtualDisplay.active) return
     val phase = state.phase

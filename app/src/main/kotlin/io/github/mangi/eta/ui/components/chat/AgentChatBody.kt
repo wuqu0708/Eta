@@ -1147,15 +1147,15 @@ internal fun AgentChatBottomBar(
             .fillMaxWidth()
             .then(if (imeAvoidanceEnabled) Modifier.imePadding() else Modifier),
     ) {
-        // 底部以连续垂直渐隐承接悬浮输入胶囊，避免一整块不透明实心矩形把消息流生硬截断。
+        // 二改：扁平模式——底部渐隐缩短为窄过渡带，减少大面积半透明叠层。
         Box(
             modifier = Modifier
                 .matchParentSize()
                 .background(
                     Brush.verticalGradient(
                         0.0f to Color.Transparent,
-                        0.26f to surface.copy(alpha = 0.86f),
-                        0.55f to surface.copy(alpha = 0.98f),
+                        0.88f to surface.copy(alpha = 0.86f),
+                        0.94f to surface,
                         1.0f to surface,
                     ),
                 ),

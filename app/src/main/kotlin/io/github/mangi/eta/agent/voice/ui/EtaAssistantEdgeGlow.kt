@@ -111,6 +111,11 @@ internal fun EtaAssistantEdgeGlow(
     modifier: Modifier = Modifier,
     level: () -> Float = { 0f },
 ) {
+    // 二改：扁平模式不画语音助手边缘流光（霓虹观感，与纯色风格冲突）。
+    if (FLAT_UI) {
+        LaunchedEffect(Unit) { onEntranceFinished() }
+        return
+    }
     var entranceNotified by remember { mutableStateOf(false) }
     var firstWakeComplete by remember { mutableStateOf(false) }
     val entranceFinished by rememberUpdatedState(onEntranceFinished)
