@@ -38,6 +38,10 @@ internal object ButtonDefaults {
 
     @Composable
     fun buttonColors() = M3ButtonDefaults.buttonColors()
+
+    /** miuix `textButtonColorsPrimary`：主色文字按钮配色。 */
+    @Composable
+    fun textButtonColorsPrimary() = M3ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.primary)
 }
 
 /** miuix `ScrollBehavior` → M3 TopAppBarScrollBehavior。 */
