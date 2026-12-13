@@ -706,16 +706,6 @@ fun AgentAppRoot(
                 },
             )
         }
-        secondaryEntry<AppRoute.Characters>(swipeDismiss, showTopBarBackButton) {
-            LaunchedEffect(Unit) {
-                characterStore.loadLibrary()
-            }
-            CharacterLibraryScreen(
-                characterStore,
-                { if (currentRoute() == AppRoute.Characters) onPush(it) },
-                onPop,
-            )
-        }
         secondaryEntry<AppRoute.CharacterDetail>(swipeDismiss, showTopBarBackButton) { route ->
             LaunchedEffect(route.characterId) {
                 characterStore.loadDetail(route.characterId)
