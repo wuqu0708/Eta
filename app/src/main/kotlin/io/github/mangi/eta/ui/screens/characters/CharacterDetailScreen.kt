@@ -398,8 +398,8 @@ private fun WideCharacterHero(
                 image = image,
                 modifier = Modifier
                     .matchParentSize()
-                    .blur(56.dp)
-                    .alpha(0.34f),
+                    // 扁平模式：同 CharacterHero，去掉 56dp 高斯模糊。
+                    .alpha(0.18f),
             )
             Box(
                 modifier = Modifier

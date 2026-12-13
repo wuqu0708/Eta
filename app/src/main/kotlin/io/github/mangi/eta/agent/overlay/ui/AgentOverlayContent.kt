@@ -196,12 +196,12 @@ internal fun AgentOverlayGlow(
                     setLocalMatrix(android.graphics.Matrix().apply { setRotate(rotation, size.width / 2f, size.height / 2f) })
                 }
                 // 外层柔光与内层亮线共用同一个旋转渐变，光带看起来是一体流动的。
+                // 扁平模式：外层柔光改为实描边加宽，去掉 BlurMaskFilter 的逐帧模糊。
                 val halo = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
                     style = android.graphics.Paint.Style.STROKE
-                    strokeWidth = 14f * density
-                    maskFilter = android.graphics.BlurMaskFilter(12f * density, android.graphics.BlurMaskFilter.Blur.NORMAL)
+                    strokeWidth = 10f * density
                     this.shader = shader
-                    alpha = (0.55f * reveal * 255).toInt()
+                    alpha = (0.42f * reveal * 255).toInt()
                 }
                 val line = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
                     style = android.graphics.Paint.Style.STROKE

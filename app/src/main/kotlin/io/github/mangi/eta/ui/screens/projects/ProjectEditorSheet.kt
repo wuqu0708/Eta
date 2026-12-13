@@ -102,7 +102,7 @@ internal fun ProjectEditorSheet(
     GlassBottomSheet(
         show = show,
         backdrop = currentGlassOverlayBackdrop(),
-        progressiveBlur = LocalAppearanceSettings.current.progressiveBlurEnabled,
+        progressiveBlur = false,
         title = sheetTitle,
         onDismissRequest = onDismiss,
     ) { innerPadding ->

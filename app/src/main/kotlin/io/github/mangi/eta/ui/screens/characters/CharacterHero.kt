@@ -127,8 +127,9 @@ internal fun CharacterHero(
                 image = image,
                 modifier = Modifier
                     .matchParentSize()
-                    .blur(56.dp)
-                    .alpha(0.36f),
+                    // 扁平模式：头图背景不做 56dp 高斯模糊，直接降低不透明度铺底，
+                    // 省掉整张封面图的离屏模糊渲染。
+                    .alpha(0.20f),
             )
             Box(
                 modifier = Modifier

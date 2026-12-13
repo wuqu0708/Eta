@@ -1,0 +1,103 @@
+name: FlatNext Build
+
+# 二改扁平版构建：在官方 runner 上编译 io.github.mangi.eta.flatnext。
+# 手机本地构建受限于内存（R8 阶段易被 OOM Killer 干掉），这里放到 CI 更稳。
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "flatnext-v*"
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "要构建的分支或 SHA（留空则用当前 ref）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: flatnext-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: 构建扁平版 APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.ref || github.ref }}
+
+      - name: 配置构建环境
+        uses: ./.github/actions/setup-build
+
+      - name: 还原签名证书
+        env:
+          ETA_RELEASE_KEYSTORE_BASE64: ${{ secrets.ETA_RELEASE_KEYSTORE_BASE64 }}
+          ETA_RELEASE_STORE_PASSWORD: ${{ secrets.ETA_RELEASE_STORE_PASSWORD }}
+          ETA_RELEASE_KEY_ALIAS: ${{ secrets.ETA_RELEASE_KEY_ALIAS }}
+          ETA_RELEASE_KEY_PASSWORD: ${{ secrets.ETA_RELEASE_KEY_PASSWORD }}
+        run: |
+          if [[ -z "$ETA_RELEASE_KEYSTORE_BASE64" ||
+                -z "$ETA_RELEASE_STORE_PASSWORD" ||
+                -z "$ETA_RELEASE_KEY_ALIAS" ||
+                -z "$ETA_RELEASE_KEY_PASSWORD" ]]; then
+            echo "::error::缺少签名 Secrets：ETA_RELEASE_KEYSTORE_BASE64 / _STORE_PASSWORD / _KEY_ALIAS / _KEY_PASSWORD"
+            exit 1
+          fi
+          printf '%s' "$ETA_RELEASE_KEYSTORE_BASE64" \
+            | base64 --decode \
+            > "$RUNNER_TEMP/eta-release.jks"
+
+      - name: 构建 FlatNext APK
+        env:
+          ETA_RELEASE_STORE_FILE: ${{ runner.temp }}/eta-release.jks
+          ETA_RELEASE_STORE_PASSWORD: ${{ secrets.ETA_RELEASE_STORE_PASSWORD }}
+          ETA_RELEASE_KEY_ALIAS: ${{ secrets.ETA_RELEASE_KEY_ALIAS }}
+          ETA_RELEASE_KEY_PASSWORD: ${{ secrets.ETA_RELEASE_KEY_PASSWORD }}
+        run: |
+          ./gradlew --no-daemon --no-configuration-cache \
+            :app:assembleFlatnext
+
+      - name: 校验签名证书指纹
+        run: |
+          APK=$(ls app/build/outputs/apk/flatnext/*.apk | head -1)
+          echo "产物：$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" \
+            | tee /tmp/certs.txt
+          # 与期望指纹比对，防止误用别的密钥导致无法覆盖安装
+          EXPECT="35:f6:3b:d1:24:46:ff:32:07:ce:d7:79:4d:fd:74:92:20:10:ef:b7:7f:9c:7f:61:c2:5d:bc:45:12:e0:6c:5f"
+          ACTUAL=$(grep -i "SHA-256 digest" /tmp/certs.txt | head -1 | awk '{print $NF}' | tr '[:upper:]' '[:lower:]')
+          if [[ "$ACTUAL" != "$EXPECT" ]]; then
+            echo "::error::签名指纹不符：期望 $EXPECT，实际 $ACTUAL"
+            exit 1
+          fi
+          echo "签名指纹校验通过"
+
+      - name: 上传 APK
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: Eta-flatnext-apk
+          path: app/build/outputs/apk/flatnext/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: 发布到 Releases
+        if: startsWith(github.ref, 'refs/tags/flatnext-v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          APK=$(ls app/build/outputs/apk/flatnext/*.apk | head -1)
+          gh release create "$TAG" "$APK" \
+            --title "Eta FlatNext $TAG" \
+            --notes "基于官方 Mangi-11/Eta 的扁平化二改版（包名 io.github.mangi.eta.flatnext）。" \
+            --draft

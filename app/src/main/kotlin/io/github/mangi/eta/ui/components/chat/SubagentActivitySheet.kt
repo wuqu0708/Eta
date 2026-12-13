@@ -217,7 +217,7 @@ internal fun SubagentActivityRow(
     GlassBottomSheet(
         show = showInspector,
         backdrop = currentGlassOverlayBackdrop(),
-        progressiveBlur = LocalAppearanceSettings.current.progressiveBlurEnabled,
+        progressiveBlur = false,
         title = taskTitle,
         onDismissRequest = { showInspector = false },
     ) { innerPadding ->

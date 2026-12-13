@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import io.github.mangi.eta.ui.app.FLAT_UI
 import io.github.mangi.eta.ui.app.LocalAppearanceSettings
 import io.github.mangi.eta.ui.app.LocalHorizontalCutoutSides
 import io.github.mangi.eta.ui.layout.horizontalCutoutPadding
@@ -25,7 +26,7 @@ fun AdaptiveTopAppBar(
     title: String,
     modifier: Modifier = Modifier,
     backdrop: Backdrop? = null,
-    progressiveBlur: Boolean = isRuntimeShaderSupported() && LocalAppearanceSettings.current.progressiveBlurEnabled,
+    progressiveBlur: Boolean = !FLAT_UI && isRuntimeShaderSupported() && LocalAppearanceSettings.current.progressiveBlurEnabled,
     expandable: Boolean = !rememberIsWideScreen(),
     subtitle: String = "",
     scrollBehavior: ScrollBehavior? = null,

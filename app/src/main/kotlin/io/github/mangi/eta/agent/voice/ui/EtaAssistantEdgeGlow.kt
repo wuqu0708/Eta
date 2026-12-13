@@ -1,7 +1,6 @@
 package io.github.mangi.eta.agent.voice.ui
 
 import android.content.Context
-import android.graphics.BlurMaskFilter
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
@@ -270,12 +269,9 @@ internal fun EtaAssistantEdgeGlow(
                         val native = canvas.nativeCanvas
                         haloStrokePaint.shader = ribbonShader
                         haloStrokePaint.strokeWidth = 16f * density
-                        haloStrokePaint.maskFilter = if (hardware) {
-                            BlurMaskFilter(11f * density, BlurMaskFilter.Blur.NORMAL)
-                        } else {
-                            null
-                        }
-                        haloStrokePaint.alpha = (alpha * fadeOut * (if (hardware) 0.62f else 0.24f) * 255f).toInt()
+                        // 扁平模式：不再对光带做 BlurMaskFilter 模糊，靠透明度区分层次。
+                        haloStrokePaint.maskFilter = null
+                        haloStrokePaint.alpha = (alpha * fadeOut * (if (hardware) 0.32f else 0.24f) * 255f).toInt()
                         native.drawPath(segmentPath, haloStrokePaint)
 
                         coreStrokePaint.shader = ribbonShader
@@ -387,8 +383,9 @@ internal fun EtaAssistantEdgeGlow(
             if (hardware) {
                 haloStrokePaint.shader = rimShader
                 haloStrokePaint.strokeWidth = (8.5f + 4.5f * voiceEnvelope) * density
-                haloStrokePaint.maskFilter = BlurMaskFilter(8f * density, BlurMaskFilter.Blur.NORMAL)
-                haloStrokePaint.alpha = (alpha * bottomEntry * rimBreath * 0.65f * 255f).toInt().coerceIn(0, 255)
+                // 扁平模式：去掉 BlurMaskFilter，改用更低的透明度表达柔光。
+                haloStrokePaint.maskFilter = null
+                haloStrokePaint.alpha = (alpha * bottomEntry * rimBreath * 0.36f * 255f).toInt().coerceIn(0, 255)
                 native.drawPath(cradleRimPath, haloStrokePaint)
             }
             coreStrokePaint.shader = rimShader

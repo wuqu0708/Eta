@@ -106,7 +106,7 @@ internal fun MessageSourcesPill(
     GlassBottomSheet(
         show = showSheet,
         backdrop = currentGlassOverlayBackdrop(),
-        progressiveBlur = LocalAppearanceSettings.current.progressiveBlurEnabled,
+        progressiveBlur = false,
         title = stringResource(R.string.chat_sources_sheet_title, sources.size),
         onDismissRequest = { showSheet = false },
     ) { innerPadding ->

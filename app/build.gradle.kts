@@ -43,7 +43,7 @@ android {
         minSdk = 34
         targetSdk = 37
         // versionCode 规则：yyyyMMdd + 两位当日序号（01 起），发版时随 versionName 一起手动递增。
-        versionCode = 2026112501
+        versionCode = 2026121301
         versionName = "4.0.0"
 
         ndk {
@@ -79,6 +79,13 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+        }
+        // 二改扁平版：独立 applicationId，可与官方 Eta、其他二改变体同时安装，互不覆盖。
+        create("flatnext") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".flatnext"
+            versionNameSuffix = "-flatnext" + buildMetadataSuffix
+            matchingFallbacks += listOf("release")
         }
     }
 

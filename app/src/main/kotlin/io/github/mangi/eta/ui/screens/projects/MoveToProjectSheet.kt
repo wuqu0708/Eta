@@ -56,7 +56,7 @@ internal fun MoveToProjectSheet(
     GlassBottomSheet(
         show = show,
         backdrop = currentGlassOverlayBackdrop(),
-        progressiveBlur = LocalAppearanceSettings.current.progressiveBlurEnabled,
+        progressiveBlur = false,
         title = stringResource(R.string.project_move_sheet_title),
         onDismissRequest = onDismiss,
     ) { innerPadding ->
