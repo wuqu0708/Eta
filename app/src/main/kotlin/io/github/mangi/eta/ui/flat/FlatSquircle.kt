@@ -9,6 +9,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CornerBasedShape
 
 /**
@@ -72,3 +73,49 @@ internal fun Modifier.squircleClip(
     cornerRadius: Dp,
     @Suppress("UNUSED_PARAMETER") smoothFactor: Float = 1f,
 ): Modifier = this.clip(flatShape(cornerRadius))
+
+/**
+ * 四角独立圆角的纯色填充，对应 miuix `squircleSurface(color, topStart, topEnd, bottomStart, bottomEnd)`。
+ *
+ * 设置项分组首/尾行常用它做「只有首行上圆角、末行下圆角」的连体卡片。
+ */
+@Composable
+internal fun Modifier.squircleSurface(
+    color: Color,
+    topStart: Dp,
+    topEnd: Dp,
+    bottomStart: Dp,
+    bottomEnd: Dp,
+    @Suppress("UNUSED_PARAMETER") smoothFactor: Float = 1f,
+): Modifier = this
+    .clip(RoundedCornerShape(topStart = topStart, topEnd = topEnd, bottomEnd = bottomEnd, bottomStart = bottomStart))
+    .background(color)
+
+/** 四角独立圆角的背景，对应 miuix `squircleBackground(color, topStart, ...)`。 */
+@Composable
+internal fun Modifier.squircleBackground(
+    color: Color,
+    topStart: Dp,
+    topEnd: Dp,
+    bottomStart: Dp,
+    bottomEnd: Dp,
+    @Suppress("UNUSED_PARAMETER") smoothFactor: Float = 1f,
+): Modifier = this
+    .clip(RoundedCornerShape(topStart = topStart, topEnd = topEnd, bottomEnd = bottomEnd, bottomStart = bottomStart))
+    .background(color)
+
+/** 四角独立圆角的描边。 */
+@Composable
+internal fun Modifier.squircleBorder(
+    width: Dp,
+    color: Color,
+    topStart: Dp,
+    topEnd: Dp,
+    bottomStart: Dp,
+    bottomEnd: Dp,
+    @Suppress("UNUSED_PARAMETER") smoothFactor: Float = 1f,
+): Modifier = this.border(
+    width,
+    color,
+    RoundedCornerShape(topStart = topStart, topEnd = topEnd, bottomEnd = bottomEnd, bottomStart = bottomStart),
+)
