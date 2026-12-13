@@ -132,6 +132,13 @@ internal fun Modifier.glassPopupAnchor(
     @Suppress("UNUSED_PARAMETER") floating: Boolean = false,
 ): Modifier = this
 
+/**
+ * miuix `Modifier.glassPopupAnchorContent`：扁平版锚点内容无需定位逻辑，直接返回原 Modifier。
+ */
+internal fun Modifier.glassPopupAnchorContent(
+    @Suppress("UNUSED_PARAMETER") anchor: Any? = null,
+): Modifier = this
+
 /** miuix 弹层锚点行占位。 */
 @Composable
 internal fun glassPopupAnchorRow(
