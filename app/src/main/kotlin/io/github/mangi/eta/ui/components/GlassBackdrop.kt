@@ -18,6 +18,7 @@ import top.yukonga.miuix.kmp.blur.layerBackdrop
 import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
 import top.yukonga.miuix.kmp.glass.GlassTextFieldDefaults
 import androidx.compose.ui.unit.dp
+import top.yukonga.miuix.kmp.material.GlassColorBlendMode
 import top.yukonga.miuix.kmp.material.GlassColorLayer
 import top.yukonga.miuix.kmp.material.GlassMaterial
 import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
@@ -116,7 +117,7 @@ internal fun glassOverlayTextFieldColors(): TextFieldColors =
 internal fun flatGlassMaterial(): GlassMaterial {
     // 三层颜色全透明 + blurRadius=0：miuix 组件不再做任何模糊与混色，
     // 底色完全由调用方的 containerColor / fillColor 决定。
-    val transparentLayer = GlassColorLayer(Color.Transparent)
+    val transparentLayer = GlassColorLayer(Color.Transparent, GlassColorBlendMode.SrcOver)
     return GlassMaterial(
         blurRadius = 0.dp,
         first = transparentLayer,
