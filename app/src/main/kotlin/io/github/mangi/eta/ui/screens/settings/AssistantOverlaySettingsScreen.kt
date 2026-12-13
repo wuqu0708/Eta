@@ -20,6 +20,7 @@ import io.github.mangi.eta.data.model.ReasoningEffort
 import io.github.mangi.eta.data.model.enabledModel
 import io.github.mangi.eta.data.repository.ProviderRepository
 import io.github.mangi.eta.data.repository.RuntimeConfigRepository
+import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.FooterHint
 import io.github.mangi.eta.ui.components.OptionalModelPickerContent
 import io.github.mangi.eta.ui.components.ScaffoldPage
@@ -135,6 +136,7 @@ internal fun AssistantOverlaySettingsScreen(
         onBack = onBack,
         overlay = {
             GlassBottomSheet(
+                material = flatGlassMaterial(),
                 show = showModelSheet,
                 backdrop = currentGlassOverlayBackdrop(),
                 progressiveBlur = false,

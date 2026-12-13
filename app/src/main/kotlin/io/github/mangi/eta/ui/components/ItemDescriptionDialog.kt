@@ -36,6 +36,7 @@ internal fun ItemDescriptionDialog(
         retainedDescription = description
     }
     GlassDialog(
+        material = flatGlassMaterial(),
         show = show,
         title = retainedTitle,
         backdrop = currentGlassOverlayBackdrop(),

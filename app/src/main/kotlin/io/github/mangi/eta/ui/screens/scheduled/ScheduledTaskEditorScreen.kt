@@ -65,6 +65,7 @@ import io.github.mangi.eta.data.model.enabledModel
 import io.github.mangi.eta.data.repository.ProviderRepository
 import io.github.mangi.eta.data.repository.RuntimeConfigRepository
 import io.github.mangi.eta.data.repository.ScheduledTaskRepository
+import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.DialogActions
 import io.github.mangi.eta.ui.components.OptionalModelPickerContent
 import io.github.mangi.eta.ui.components.ScaffoldPage
@@ -357,6 +358,7 @@ internal fun ScheduledTaskEditorScreen(
         },
         overlay = {
             GlassBottomSheet(
+                material = flatGlassMaterial(),
                 show = showModelSheet,
                 backdrop = currentGlassOverlayBackdrop(),
                 progressiveBlur = false,
@@ -376,6 +378,7 @@ internal fun ScheduledTaskEditorScreen(
                 )
             }
             GlassDialog(
+                material = flatGlassMaterial(),
                 show = showTimePicker,
                 backdrop = currentGlassOverlayBackdrop(),
                 title = stringResource(R.string.scheduled_editor_trigger_time),

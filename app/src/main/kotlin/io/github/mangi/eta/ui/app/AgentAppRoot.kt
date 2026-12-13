@@ -71,6 +71,7 @@ import io.github.mangi.eta.data.repository.RuntimeConfigRepository
 import io.github.mangi.eta.ui.screens.settings.AppearanceSettingsScreen
 import io.github.mangi.eta.ui.IncomingShareRequest
 import io.github.mangi.eta.ui.screens.settings.SettingsScreen
+import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.ChatImagePreviewHost
 import io.github.mangi.eta.ui.components.DialogActions
 import io.github.mangi.eta.ui.components.LocalChatImagePreviewer
@@ -1391,6 +1392,7 @@ fun AgentAppRoot(
     var retainedNotice by remember { mutableStateOf<String?>(null) }
     characterStore.notice?.let { retainedNotice = it }
     GlassDialog(
+        material = flatGlassMaterial(),
         show = characterStore.notice != null,
         backdrop = sceneBackdrop,
         title = stringResource(R.string.conversation_dock_characters),
@@ -1418,6 +1420,7 @@ fun AgentAppRoot(
         TextFieldState(retainedRename?.title.orEmpty())
     }
     GlassDialog(
+        material = flatGlassMaterial(),
         show = conversationRenameTarget != null,
         backdrop = sceneBackdrop,
         title = stringResource(R.string.conversation_rename_title),
@@ -1463,6 +1466,7 @@ fun AgentAppRoot(
         },
     )
     GlassDialog(
+        material = flatGlassMaterial(),
         show = conversationDeleteTarget != null,
         backdrop = sceneBackdrop,
         title = stringResource(R.string.conversation_delete_title),
@@ -1504,6 +1508,7 @@ fun AgentAppRoot(
         ""
     }
     GlassDialog(
+        material = flatGlassMaterial(),
         show = conversationBatchDeleteTarget != null,
         backdrop = sceneBackdrop,
         title = pluralStringResource(
@@ -1553,6 +1558,7 @@ fun AgentAppRoot(
         }
     }
     GlassDialog(
+        material = flatGlassMaterial(),
         show = messageDeleteTarget != null,
         backdrop = sceneBackdrop,
         title = stringResource(R.string.conversation_delete_message_title),
@@ -1587,6 +1593,7 @@ fun AgentAppRoot(
         }
     }
     GlassDialog(
+        material = flatGlassMaterial(),
         show = messageRegenerateTarget != null,
         backdrop = sceneBackdrop,
         title = stringResource(R.string.conversation_regenerate_title),
@@ -1712,6 +1719,7 @@ fun AgentAppRoot(
     var retainedProjectDelete by remember { mutableStateOf<Project?>(null) }
     projectDeleteTarget?.let { retainedProjectDelete = it }
     GlassDialog(
+        material = flatGlassMaterial(),
         show = projectDeleteTarget != null,
         backdrop = sceneBackdrop,
         title = retainedProjectDelete?.let {

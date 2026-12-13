@@ -37,6 +37,7 @@ import io.github.mangi.eta.data.model.ScheduledTaskRunStatus
 import io.github.mangi.eta.data.model.enabledModel
 import io.github.mangi.eta.data.repository.ProviderRepository
 import io.github.mangi.eta.data.repository.ScheduledTaskRepository
+import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.DialogActions
 import io.github.mangi.eta.ui.components.ScaffoldPage
 import io.github.mangi.eta.ui.components.TopBarActionButton
@@ -323,6 +324,7 @@ internal fun ScheduledTaskDetailScreen(
 
     if (showDeleteConfirm) {
         GlassDialog(
+            material = flatGlassMaterial(),
             show = true,
             title = stringResource(R.string.scheduled_action_delete_task),
             summary = stringResource(
@@ -342,6 +344,7 @@ internal fun ScheduledTaskDetailScreen(
     }
     if (showClearMemoConfirm) {
         GlassDialog(
+            material = flatGlassMaterial(),
             show = true,
             title = stringResource(R.string.scheduled_clear_memo_dialog_title),
             summary = stringResource(R.string.scheduled_clear_memo_dialog_message),

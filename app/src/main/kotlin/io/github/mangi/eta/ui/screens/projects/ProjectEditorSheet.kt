@@ -55,6 +55,7 @@ import io.github.mangi.eta.data.model.Project
 import io.github.mangi.eta.data.model.ProjectWorkingDirKind
 import io.github.mangi.eta.data.repository.ProjectRepository
 import io.github.mangi.eta.ui.app.LocalAppearanceSettings
+import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.EtaMonospace
 import io.github.mangi.eta.ui.components.currentGlassOverlayBackdrop
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
@@ -100,6 +101,7 @@ internal fun ProjectEditorSheet(
     )
     val saveFailedMessage = stringResource(R.string.project_save_failed)
     GlassBottomSheet(
+        material = flatGlassMaterial(),
         show = show,
         backdrop = currentGlassOverlayBackdrop(),
         progressiveBlur = false,

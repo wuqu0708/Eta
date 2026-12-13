@@ -52,6 +52,7 @@ import io.github.mangi.eta.R
 import io.github.mangi.eta.agent.imagegen.GeneratedImageRecord
 import io.github.mangi.eta.agent.imagegen.GeneratedImageStore
 import io.github.mangi.eta.ui.app.LocalHorizontalCutoutSides
+import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.DialogActions
 import io.github.mangi.eta.ui.components.ListEmptyState
 import io.github.mangi.eta.ui.components.LocalChatImagePreviewer
@@ -181,6 +182,7 @@ internal fun ImageGenGalleryScreen(
             overlay = {
                 val backdrop = currentGlassOverlayBackdrop()
                 GlassDialog(
+                    material = flatGlassMaterial(),
                     show = confirmClearAll,
                     title = stringResource(R.string.imagegen_gallery_clear_title),
                     summary = pluralStringResource(
@@ -202,6 +204,7 @@ internal fun ImageGenGalleryScreen(
                 }
                 val activeDelete = pendingDelete ?: retainedDelete
                 GlassDialog(
+                    material = flatGlassMaterial(),
                     show = pendingDelete != null,
                     title = stringResource(R.string.imagegen_gallery_delete_title),
                     summary = stringResource(R.string.imagegen_gallery_delete_message),

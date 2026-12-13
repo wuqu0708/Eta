@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.mangi.eta.R
+import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.DialogActions
 import io.github.mangi.eta.ui.components.ListEmptyState
 import io.github.mangi.eta.ui.components.ScaffoldPage
@@ -80,6 +81,7 @@ fun AgentSkillsScreen(
             val overlayBackdrop = currentGlassOverlayBackdrop()
             val activeReplacement = state.replacement ?: retainedReplacement
             GlassDialog(
+                material = flatGlassMaterial(),
                 show = state.replacement != null,
                 backdrop = overlayBackdrop,
                 title = stringResource(R.string.ui_replace_user_skills_250e98),
@@ -99,6 +101,7 @@ fun AgentSkillsScreen(
 
             val activeDeleteSkill = deleteTarget ?: retainedDeleteTarget
             GlassDialog(
+                material = flatGlassMaterial(),
                 show = deleteTarget != null,
                 backdrop = overlayBackdrop,
                 title = stringResource(R.string.ui_delete_user_skills_f319a9),
@@ -123,6 +126,7 @@ fun AgentSkillsScreen(
 
             val activeNotice = state.notice ?: retainedNotice
             GlassDialog(
+                material = flatGlassMaterial(),
                 show = state.notice != null,
                 backdrop = overlayBackdrop,
                 title = activeNotice?.title,

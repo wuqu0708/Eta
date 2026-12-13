@@ -76,6 +76,7 @@ import io.github.mangi.eta.data.provider.effectiveProtocol
 import io.github.mangi.eta.data.provider.hasModelProtocolOverrides
 import io.github.mangi.eta.data.repository.ProviderRepository
 import io.github.mangi.eta.data.repository.RuntimeConfigRepository
+import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.DialogActions
 import io.github.mangi.eta.ui.components.PreferenceGroupItem
 import io.github.mangi.eta.ui.components.ScaffoldPage
@@ -652,6 +653,7 @@ internal fun ModelProviderListScreen(
     }
 
     GlassDialog(
+        material = flatGlassMaterial(),
         show = providerToDelete != null,
         backdrop = currentGlassOverlayBackdrop(),
         title = stringResource(R.string.ui_remove_provider_9f848f),

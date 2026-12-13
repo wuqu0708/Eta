@@ -85,6 +85,7 @@ import io.github.mangi.eta.data.provider.supportsModelProtocolOverride
 import io.github.mangi.eta.data.repository.ModelRepository
 import io.github.mangi.eta.data.repository.catalog.RemoteModelFetcher
 import io.github.mangi.eta.data.repository.RuntimeConfigRepository
+import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.ChoiceChip
 import io.github.mangi.eta.ui.components.DecimalDigits
 import io.github.mangi.eta.ui.components.DialogActions
@@ -633,6 +634,7 @@ internal fun ProviderModelsTab(
 
     val overlayBackdrop = currentGlassOverlayBackdrop() ?: tabBackdrop
     GlassDialog(
+        material = flatGlassMaterial(),
         show = modelPendingDelete != null,
         backdrop = overlayBackdrop,
         title = stringResource(R.string.ui_delete_model_cf24da),
@@ -650,6 +652,7 @@ internal fun ProviderModelsTab(
         )
     }
     GlassDialog(
+        material = flatGlassMaterial(),
         show = showBatchDeleteDialog,
         backdrop = overlayBackdrop,
         title = stringResource(R.string.ui_delete_model_cf24da),
@@ -1029,6 +1032,7 @@ private fun ModelEditDialog(
     )
 
     GlassDialog(
+        material = flatGlassMaterial(),
         show = show,
         backdrop = currentGlassOverlayBackdrop(),
         title = dialogTitle,

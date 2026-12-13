@@ -52,6 +52,7 @@ import io.github.mangi.eta.agent.mcp.server.McpServerHostSettings
 import io.github.mangi.eta.agent.mcp.server.McpServerHostSettingsRepository
 import io.github.mangi.eta.agent.mcp.server.McpServerToolBridge
 import io.github.mangi.eta.ui.app.rememberLocalNetworkPermissionRequest
+import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.DialogActions
 import io.github.mangi.eta.ui.components.ScaffoldPage
 import io.github.mangi.eta.ui.components.TopLayer
@@ -182,6 +183,7 @@ internal fun McpServerHostScreen(
         onBack = onBack,
         overlay = {
             GlassDialog(
+                material = flatGlassMaterial(),
                 show = confirmTier,
                 backdrop = backdrop,
                 title = stringResource(R.string.mcp_host_tier_enable_title, stringResource(McpServerConfirmation.tierTitle(retainedTier))),
@@ -200,6 +202,7 @@ internal fun McpServerHostScreen(
                 )
             }
             GlassDialog(
+                material = flatGlassMaterial(),
                 show = confirmRoot,
                 backdrop = backdrop,
                 title = stringResource(R.string.mcp_host_allow_root),
@@ -217,6 +220,7 @@ internal fun McpServerHostScreen(
                 )
             }
             GlassDialog(
+                material = flatGlassMaterial(),
                 show = confirmRegenerate,
                 backdrop = backdrop,
                 title = stringResource(R.string.mcp_host_token_regenerate),
@@ -236,6 +240,7 @@ internal fun McpServerHostScreen(
                 )
             }
             GlassDialog(
+                material = flatGlassMaterial(),
                 show = editPort,
                 backdrop = backdrop,
                 title = stringResource(R.string.mcp_host_port),

@@ -49,6 +49,7 @@ import io.github.mangi.eta.agent.roleplay.CharacterMacros
 import io.github.mangi.eta.agent.roleplay.CharacterProfile
 import io.github.mangi.eta.agent.roleplay.RoleplayBinding
 import io.github.mangi.eta.ui.app.LocalPlatformDensity
+import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.CharacterAvatar
 import io.github.mangi.eta.ui.components.DialogActions
 import io.github.mangi.eta.ui.components.ItemDescriptionDialog
@@ -159,6 +160,7 @@ internal fun CharacterDetailScreen(
         compactTitle = true,
         overlay = {
             GlassDialog(
+                material = flatGlassMaterial(),
                 show = showDeleteConfirm && profile != null,
                 backdrop = currentGlassOverlayBackdrop(),
                 title = deleteCharacterTitle,

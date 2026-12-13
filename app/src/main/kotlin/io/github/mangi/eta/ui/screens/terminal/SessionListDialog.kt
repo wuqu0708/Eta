@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import io.github.mangi.eta.R
 import io.github.mangi.eta.agent.terminal.TerminalEnvironment
 import io.github.mangi.eta.ui.state.displayName
+import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.EtaMonospace
 import io.github.mangi.eta.ui.components.StatusSuccess
 import io.github.mangi.eta.ui.components.currentGlassOverlayBackdrop
@@ -54,6 +55,7 @@ internal fun SessionListDialog(
     onNew: () -> Unit,
 ) {
     GlassDialog(
+        material = flatGlassMaterial(),
         show = show,
         backdrop = currentGlassOverlayBackdrop(),
         title = stringResource(R.string.terminal_sessions),

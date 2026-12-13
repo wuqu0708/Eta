@@ -52,6 +52,7 @@ import io.github.mangi.eta.data.provider.OfficialModelCatalog
 import io.github.mangi.eta.data.repository.ProviderRepository
 import io.github.mangi.eta.data.repository.catalog.RemoteModelFetcher
 import io.github.mangi.eta.data.repository.RuntimeConfigRepository
+import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.DialogActions
 import io.github.mangi.eta.ui.components.PageBottomSpacer
 import io.github.mangi.eta.ui.components.PageScaffold
@@ -584,6 +585,7 @@ private fun ProviderConfigTab(
 
     val overlayBackdrop = currentGlassOverlayBackdrop()
     GlassDialog(
+        material = flatGlassMaterial(),
         show = showDeleteDialog,
         backdrop = overlayBackdrop,
         title = stringResource(R.string.ui_remove_provider_9f848f),
@@ -600,6 +602,7 @@ private fun ProviderConfigTab(
         )
     }
     GlassDialog(
+        material = flatGlassMaterial(),
         show = showResetDialog,
         backdrop = overlayBackdrop,
         title = stringResource(R.string.ui_reset_built_in_configuration_35b6ec),

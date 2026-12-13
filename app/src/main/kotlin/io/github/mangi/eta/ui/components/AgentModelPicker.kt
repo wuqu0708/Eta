@@ -468,6 +468,7 @@ internal fun AgentTopBarChatHeader(
         }
 
         GlassBottomSheet(
+            material = flatGlassMaterial(),
             show = showSheet,
             backdrop = overlayBackdrop,
             progressiveBlur = false,

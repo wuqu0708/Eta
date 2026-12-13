@@ -313,6 +313,7 @@ internal fun AgentAttachmentPickerButton(
     }
 
     GlassDialog(
+        material = flatGlassMaterial(),
         show = showPathDialog,
         backdrop = currentGlassOverlayBackdrop() ?: glassBackdrop,
         title = stringResource(R.string.ui_input_file_path_36d474),

@@ -62,6 +62,7 @@ import io.github.mangi.eta.data.repository.AppearanceSettingsRepository
 import io.github.mangi.eta.ui.app.LocalAppearanceSettings
 import io.github.mangi.eta.ui.app.LocalResolvedDarkMode
 import io.github.mangi.eta.ui.app.rememberAppearanceThemeColors
+import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.DialogActions
 import io.github.mangi.eta.ui.components.ScaffoldPage
 import io.github.mangi.eta.ui.components.currentGlassOverlayBackdrop
@@ -353,6 +354,7 @@ private fun DensityScaleDialog(
     onConfirm: (Float) -> Unit,
 ) {
     GlassDialog(
+        material = flatGlassMaterial(),
         show = show,
         backdrop = currentGlassOverlayBackdrop(),
         title = stringResource(R.string.appearance_density_scale),

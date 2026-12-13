@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import io.github.mangi.eta.R
 import io.github.mangi.eta.data.model.Model
 import io.github.mangi.eta.data.repository.catalog.RemoteModelCatalog
+import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.currentGlassOverlayBackdrop
 import io.github.mangi.eta.ui.components.glassOverlayFieldBackgroundColor
 import io.github.mangi.eta.ui.model.ModelSearchQuery
@@ -65,6 +66,7 @@ internal fun RemoteModelImportSheet(
         stringResource(R.string.remote_model_import_pick_hint)
     }
     GlassBottomSheet(
+        material = flatGlassMaterial(),
         show = pending != null,
         backdrop = currentGlassOverlayBackdrop(),
         progressiveBlur = false,

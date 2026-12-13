@@ -38,6 +38,7 @@ import io.github.mangi.eta.data.repository.RuntimeConfigRepository
 import io.github.mangi.eta.data.update.AppLatestRelease
 import io.github.mangi.eta.data.update.AppUpdateChecker
 import io.github.mangi.eta.ui.state.EnhancementSettingsHistory
+import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.DialogActions
 import io.github.mangi.eta.ui.components.LanguagePreference
 import io.github.mangi.eta.ui.components.ScaffoldPage
@@ -374,6 +375,7 @@ private fun SettingsPageContent(
         overlay = {
             val activeUpdate = availableUpdate ?: retainedUpdate
             GlassDialog(
+                material = flatGlassMaterial(),
                 show = availableUpdate != null,
                 backdrop = currentGlassOverlayBackdrop(),
                 title = stringResource(R.string.ui_update_available_title),

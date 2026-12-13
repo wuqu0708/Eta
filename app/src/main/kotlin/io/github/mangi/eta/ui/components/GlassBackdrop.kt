@@ -17,6 +17,8 @@ import top.yukonga.miuix.kmp.blur.LayerBackdrop
 import top.yukonga.miuix.kmp.blur.layerBackdrop
 import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
 import top.yukonga.miuix.kmp.glass.GlassTextFieldDefaults
+import androidx.compose.ui.unit.dp
+import top.yukonga.miuix.kmp.material.GlassMaterial
 import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
@@ -98,3 +100,24 @@ internal fun glassOverlayFieldBackgroundColor(): Color =
 @Composable
 internal fun glassOverlayTextFieldColors(): TextFieldColors =
     GlassTextFieldDefaults.textFieldColors()
+
+
+/**
+ * 扁平材质（二改）：把 miuix 玻璃组件的 `blurRadius` 压到 0，只保留纯色叠加层。
+ *
+ * `GlassDialog` / `GlassBottomSheet` 这类库组件即使 `backdrop` 传 null，
+ * 自身仍会用 [top.yukonga.miuix.kmp.material.GlassMaterials] 的默认材质做模糊。
+ * 传这个材质可以彻底去掉那层模糊，视觉收敛为「实色 + 描边」。
+ *
+ * 颜色层全部置透明，由调用方的 containerColor / fillColor 决定最终底色。
+ */
+@Composable
+internal fun flatGlassMaterial(): GlassMaterial =
+    remember {
+        GlassMaterial(
+            blurRadius = 0.dp,
+            first = null,
+            second = null,
+            third = null,
+        )
+    }

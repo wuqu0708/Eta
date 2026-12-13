@@ -104,6 +104,7 @@ internal fun MessageSourcesPill(
     }
 
     GlassBottomSheet(
+        material = flatGlassMaterial(),
         show = showSheet,
         backdrop = currentGlassOverlayBackdrop(),
         progressiveBlur = false,

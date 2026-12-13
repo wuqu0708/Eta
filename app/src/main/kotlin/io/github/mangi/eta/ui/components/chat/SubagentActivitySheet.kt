@@ -215,6 +215,7 @@ internal fun SubagentActivityRow(
     }
 
     GlassBottomSheet(
+        material = flatGlassMaterial(),
         show = showInspector,
         backdrop = currentGlassOverlayBackdrop(),
         progressiveBlur = false,

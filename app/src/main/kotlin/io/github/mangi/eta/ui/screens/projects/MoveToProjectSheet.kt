@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.mangi.eta.R
 import io.github.mangi.eta.ui.app.LocalAppearanceSettings
+import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.currentGlassOverlayBackdrop
 import io.github.mangi.eta.ui.model.ProjectSummaryUi
 import top.yukonga.miuix.kmp.basic.HorizontalDivider
@@ -54,6 +55,7 @@ internal fun MoveToProjectSheet(
     onCreateProjectAndMove: () -> Unit,
 ) {
     GlassBottomSheet(
+        material = flatGlassMaterial(),
         show = show,
         backdrop = currentGlassOverlayBackdrop(),
         progressiveBlur = false,

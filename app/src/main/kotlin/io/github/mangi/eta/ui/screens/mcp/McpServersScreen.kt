@@ -55,6 +55,7 @@ import io.github.mangi.eta.data.model.McpProtocolMode
 import io.github.mangi.eta.data.model.McpServerSetting
 import io.github.mangi.eta.data.model.McpToolDefinition
 import io.github.mangi.eta.data.repository.McpServerRepository
+import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.DialogActions
 import io.github.mangi.eta.ui.components.ListEmptyState
 import io.github.mangi.eta.ui.components.PreferenceGroupItem
@@ -194,6 +195,7 @@ internal fun McpServersScreen(
         },
         overlay = {
             GlassDialog(
+                material = flatGlassMaterial(),
                 show = showAdd,
                 backdrop = currentGlassOverlayBackdrop(),
                 title = stringResource(R.string.mcp_add_server),
@@ -496,6 +498,7 @@ internal fun McpServerDetailScreen(
         overlay = {
             val overlayBackdrop = currentGlassOverlayBackdrop()
             GlassDialog(
+                material = flatGlassMaterial(),
                 show = showToken,
                 backdrop = overlayBackdrop,
                 title = stringResource(R.string.mcp_update_token),
@@ -519,6 +522,7 @@ internal fun McpServerDetailScreen(
             }
 
             GlassDialog(
+                material = flatGlassMaterial(),
                 show = showDelete,
                 backdrop = overlayBackdrop,
                 title = stringResource(R.string.mcp_delete_server),

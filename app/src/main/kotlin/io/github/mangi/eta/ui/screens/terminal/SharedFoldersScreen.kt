@@ -51,6 +51,7 @@ import io.github.mangi.eta.agent.terminal.TerminalEnvironment
 import io.github.mangi.eta.agent.terminal.TerminalRuntime
 import io.github.mangi.eta.agent.terminal.runOneShotShell
 import io.github.mangi.eta.agent.terminal.shellQuote
+import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.DialogActions
 import io.github.mangi.eta.ui.components.EtaMonospace
 import io.github.mangi.eta.ui.components.ScaffoldPage
@@ -190,6 +191,7 @@ internal fun SharedFoldersScreen(
                 onConfirm = onConfirmPicker,
             )
             GlassDialog(
+                material = flatGlassMaterial(),
                 show = removeTarget != null,
                 backdrop = currentGlassOverlayBackdrop(),
                 title = stringResource(R.string.shared_folders_remove_title),
@@ -317,6 +319,7 @@ private fun SharedFolderPickerDialog(
     onConfirm: (sourcePath: String, name: String) -> Unit,
 ) {
     GlassDialog(
+        material = flatGlassMaterial(),
         show = show,
         backdrop = currentGlassOverlayBackdrop(),
         title = stringResource(R.string.shared_folders_picker_title),

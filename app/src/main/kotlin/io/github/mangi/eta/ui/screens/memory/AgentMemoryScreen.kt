@@ -47,6 +47,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.mangi.eta.R
+import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.DialogActions
 import io.github.mangi.eta.ui.components.PageScaffold
 import io.github.mangi.eta.ui.components.TopBarActionButton
@@ -118,6 +119,7 @@ internal fun AgentMemoryScreen(
         overlay = {
             val overlayBackdrop = currentGlassOverlayBackdrop()
             GlassDialog(
+                material = flatGlassMaterial(),
                 show = showClearDialog,
                 backdrop = overlayBackdrop,
                 title = stringResource(R.string.ui_clear_all_memory_a43bd3),
@@ -138,6 +140,7 @@ internal fun AgentMemoryScreen(
 
             val activeNotice = state.notice ?: retainedNotice
             GlassDialog(
+                material = flatGlassMaterial(),
                 show = state.notice != null,
                 backdrop = overlayBackdrop,
                 title = stringResource(R.string.ui_memory_b55ff5),
