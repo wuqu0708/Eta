@@ -55,13 +55,15 @@ class MainActivity : ComponentActivity() {
         launchRequests = MainActivityLaunchRequests.restore(savedInstanceState, intent)
         lifecycleScope.launch {
             val initialAppearance = AppearanceSettingsRepository.settings()
-            appliedPredictiveBackEnabled = initialAppearance.predictiveBackEnabled
+            // 二改：导航分组已移除，预测性返回恒定关闭。
+            appliedPredictiveBackEnabled = false
             setContent {
                 val appearance by AppearanceSettingsRepository.settingsFlow()
                     .collectAsStateWithLifecycle(initialValue = initialAppearance)
 
                 LaunchedEffect(appearance.predictiveBackEnabled) {
-                    val enabled = appearance.predictiveBackEnabled
+                    // 二改：导航分组已移除，预测性返回恒定关闭。
+                    val enabled = false
                     if (enabled != appliedPredictiveBackEnabled &&
                         PredictiveBackController.apply(applicationInfo, enabled)
                     ) {

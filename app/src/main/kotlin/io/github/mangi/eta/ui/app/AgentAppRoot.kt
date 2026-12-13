@@ -72,7 +72,6 @@ import io.github.mangi.eta.ui.screens.scheduled.ScheduledTasksScreen
 import io.github.mangi.eta.core.AndroidAgentLogger
 import io.github.mangi.eta.data.model.Project
 import io.github.mangi.eta.data.repository.RuntimeConfigRepository
-import io.github.mangi.eta.ui.screens.settings.AppearanceSettingsScreen
 import io.github.mangi.eta.ui.IncomingShareRequest
 import io.github.mangi.eta.ui.screens.settings.SettingsScreen
 import io.github.mangi.eta.ui.components.flatGlassMaterial
@@ -930,9 +929,6 @@ fun AgentAppRoot(
         secondaryEntry<AppRoute.SpeechOss>(swipeDismiss, showTopBarBackButton) {
             SpeechOssScreen(onBack = onPop)
         }
-        secondaryEntry<AppRoute.AppearanceSettings>(swipeDismiss, showTopBarBackButton) {
-            AppearanceSettingsScreen(onBack = onPop)
-        }
         secondaryEntry<AppRoute.DataBackup>(swipeDismiss, showTopBarBackButton) {
             DataBackupScreen(
                 context = context,
@@ -1114,7 +1110,8 @@ fun AgentAppRoot(
             }
         }
         key(navigationResetKey) {
-            val activeSwipeDismiss = LocalAppearanceSettings.current.swipeDismissEnabled
+            // 二改：导航分组已移除，滑动返回恒定关闭。
+            val activeSwipeDismiss = false
                 .let { enabled -> swipeBackDirection.takeIf { enabled } }
             val systemCornerRadius = rememberNavSystemCornerRadius()
             val rootNavTransition = if (suppressNavTransition) InstantNavTransition else NavTransitions.MiuixDefault

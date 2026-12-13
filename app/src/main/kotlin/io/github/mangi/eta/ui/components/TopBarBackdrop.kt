@@ -23,7 +23,8 @@ internal val BarBackdropOverhang = 20.dp
  */
 @Composable
 internal fun progressiveTopBarBackdrop(backdrop: Backdrop?): Backdrop? =
-    backdrop.takeIf { !FLAT_UI && LocalAppearanceSettings.current.progressiveBlurEnabled && isRuntimeShaderSupported() }
+    // 二改：扁平模式恒定关闭渐进模糊，设置项已移除。
+    if (FLAT_UI) null else backdrop.takeIf { isRuntimeShaderSupported() }
 
 @Composable
 internal fun TopBarBackdrop(

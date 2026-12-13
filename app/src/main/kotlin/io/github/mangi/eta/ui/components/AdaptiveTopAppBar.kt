@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import io.github.mangi.eta.ui.app.FLAT_UI
-import io.github.mangi.eta.ui.app.LocalAppearanceSettings
 import io.github.mangi.eta.ui.app.LocalHorizontalCutoutSides
 import io.github.mangi.eta.ui.layout.horizontalCutoutPadding
 import io.github.mangi.eta.ui.layout.rememberIsWideScreen
@@ -14,7 +13,6 @@ import top.yukonga.miuix.kmp.basic.ScrollBehavior
 import top.yukonga.miuix.kmp.blur.Backdrop
 import top.yukonga.miuix.kmp.glass.GlassTopAppBar
 import top.yukonga.miuix.kmp.glass.GlassTopAppBarDefaults
-import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 /**
@@ -26,7 +24,8 @@ fun AdaptiveTopAppBar(
     title: String,
     modifier: Modifier = Modifier,
     backdrop: Backdrop? = null,
-    progressiveBlur: Boolean = !FLAT_UI && isRuntimeShaderSupported() && LocalAppearanceSettings.current.progressiveBlurEnabled,
+    // 二改：扁平模式恒定关闭渐进模糊，设置项已移除。
+    progressiveBlur: Boolean = false,
     expandable: Boolean = !rememberIsWideScreen(),
     subtitle: String = "",
     scrollBehavior: ScrollBehavior? = null,
