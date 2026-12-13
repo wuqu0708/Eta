@@ -582,27 +582,7 @@ private fun SettingsPageContent(
             }
         }
 
-        if (prefs != null || hasConnectedFramework) {
-            item(key = "section_circle_to_search_title") {
-                SmallTitle(stringResource(R.string.ui_search_in_one_turn_179584))
-            }
-            item(key = "section_circle_to_search") {
-                SettingsGroupCard {
-                    SwitchPref(
-                        context = context,
-                        prefs = prefs,
-                        title = stringResource(R.string.ui_long_press_on_the_gesture_bar_triggers_a_circle_to_s_b80117),
-                        key = Prefs.Keys.GESTURE_BAR_CIRCLE_TO_SEARCH,
-                    )
-                    SwitchPref(
-                        context = context,
-                        prefs = prefs,
-                        title = stringResource(R.string.ui_long_press_with_two_fingers_to_trigger_a_circle_sear_ab597a),
-                        key = Prefs.Keys.DOUBLE_FINGER_CIRCLE_TO_SEARCH,
-                    )
-                }
-            }
-        }
+        // 二改：一圈即搜依赖 ColorOS/HyperOS 手势条，LOS 上无此入口，整组移除。
 
         item(key = "section_permissions_title") {
             SmallTitle(stringResource(R.string.settings_permissions_enhancements))

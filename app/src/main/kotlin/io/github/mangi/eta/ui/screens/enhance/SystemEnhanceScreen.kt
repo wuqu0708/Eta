@@ -101,10 +101,7 @@ fun SystemEnhanceScreen(
                     title = stringResource(R.string.capability_hook_google),
                     summary = stringResource(R.string.capability_hook_google_summary),
                 )
-                BasicComponent(
-                    title = stringResource(R.string.capability_hook_breeno_memory),
-                    summary = stringResource(R.string.capability_hook_breeno_memory_summary),
-                )
+                // 二改：小布记忆为 ColorOS 专属，LOS 上用不到，已移除。
                 BasicComponent(
                     title = stringResource(R.string.capability_hook_accessibility),
                     summary = stringResource(R.string.capability_hook_accessibility_summary),
