@@ -1653,4 +1653,7 @@
   <string name="appearance_accent_blue_grey">蓝灰色</string>
   <string name="appearance_accent_brown">棕色</string>
   <string name="appearance_accent_grey">灰色</string>
+  <string name="settings_background_keep_alive">Background Keep-Alive</string>
+  <string name="settings_background_keep_alive_on">Whitelisted: agent tasks survive screen-off</string>
+  <string name="settings_background_keep_alive_off">Not whitelisted: system may freeze tasks after screen-off</string>
 </resources>

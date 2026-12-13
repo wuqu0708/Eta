@@ -1627,4 +1627,7 @@
   <string name="appearance_accent_blue_grey">蓝灰色</string>
   <string name="appearance_accent_brown">棕色</string>
   <string name="appearance_accent_grey">灰色</string>
+  <string name="settings_background_keep_alive">后台保活</string>
+  <string name="settings_background_keep_alive_on">已在白名单：熄屏后任务继续运行</string>
+  <string name="settings_background_keep_alive_off">未加入白名单：熄屏后系统可能冻结任务</string>
 </resources>

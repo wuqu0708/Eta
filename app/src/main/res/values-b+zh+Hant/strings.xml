@@ -1524,4 +1524,7 @@
   <string name="appearance_accent_blue_grey">蓝灰色</string>
   <string name="appearance_accent_brown">棕色</string>
   <string name="appearance_accent_grey">灰色</string>
+  <string name="settings_background_keep_alive">後台保活</string>
+  <string name="settings_background_keep_alive_on">已在白名單：熄屏後任務繼續執行</string>
+  <string name="settings_background_keep_alive_off">未加入白名單：熄屏後系統可能凍結任務</string>
 </resources>

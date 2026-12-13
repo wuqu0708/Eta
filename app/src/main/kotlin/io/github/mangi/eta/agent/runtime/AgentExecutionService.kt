@@ -33,6 +33,9 @@ internal class AgentExecutionService : Service() {
     private val owner = ownerSequence.incrementAndGet()
     private var foregroundActive = false
     private var lastStartId = 0
+
+    /** 二改：任务运行期间的 CPU WakeLock，空闲即释放。 */
+    private var keepAliveLock: android.os.PowerManager.WakeLock? = null
     @Volatile private var startRejected = false
 
     /**
@@ -87,6 +90,10 @@ internal class AgentExecutionService : Service() {
         try {
             startForeground(NOTIFICATION_ID, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
             foregroundActive = true
+            // 二改：熄屏保活——任务运行期间让 CPU 保持唤醒，避免异步步骤被休眠拖慢。
+            if (keepAliveLock == null) {
+                keepAliveLock = BackgroundKeepAlive.acquireCpuWakeLock(this)
+            }
         } catch (failure: RuntimeException) {
             startRejected = true
             AndroidAgentLogger.warn("Execution service foreground failed: type=${failure.safeLogType()}")
@@ -109,6 +116,8 @@ internal class AgentExecutionService : Service() {
 
     override fun onDestroy() {
         if (instance === this) instance = null
+        BackgroundKeepAlive.releaseCpuWakeLock(keepAliveLock)
+        keepAliveLock = null
         unregisterReceiver(lockStateReceiver)
         // 销毁时同样收回本服务拥有的任务。回收在独立有界工作线程上完成，不阻塞 Main。
         stopQueue.close(leases.drainOwner(owner))
@@ -125,6 +134,9 @@ internal class AgentExecutionService : Service() {
     private fun refreshNotification() {
         if (leases.closeOwnerIfIdle(owner)) {
             foregroundActive = false
+            // 二改：任务全部结束，立刻释放 WakeLock，不白白耗电。
+            BackgroundKeepAlive.releaseCpuWakeLock(keepAliveLock)
+            keepAliveLock = null
             stopForeground(STOP_FOREGROUND_REMOVE)
             // acquire 可能在其他线程发起 startForegroundService：按 startId 停止，有新启动时保留服务并由其 onStartCommand 重新进入前台
             stopSelf(lastStartId)

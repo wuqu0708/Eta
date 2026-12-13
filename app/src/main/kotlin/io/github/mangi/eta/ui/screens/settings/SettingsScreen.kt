@@ -25,6 +25,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import io.github.mangi.eta.BuildConfig
 import io.github.mangi.eta.EtaApp
 import io.github.mangi.eta.R
+import io.github.mangi.eta.agent.runtime.BackgroundKeepAlive
 import io.github.mangi.eta.agent.accessibility.AccessibilityProtectionClient
 import io.github.mangi.eta.agent.accessibility.AgentAccessibilityService
 import io.github.mangi.eta.agent.voice.AssistantRoleHelper
@@ -539,6 +540,16 @@ private fun SettingsPageContent(
                     title = stringResource(R.string.settings_keep_screen_on),
                     key = Prefs.Keys.AGENT_KEEP_SCREEN_ON_ENABLED,
                     history = enhancementHistory,
+                )
+                // 二改：后台保活。熄屏后 Eta 继续跑 Agent 任务需要电池优化白名单。
+                ArrowPreference(
+                    title = stringResource(R.string.settings_background_keep_alive),
+                    summary = if (BackgroundKeepAlive.isBatteryOptimizationIgnored(context)) {
+                        stringResource(R.string.settings_background_keep_alive_on)
+                    } else {
+                        stringResource(R.string.settings_background_keep_alive_off)
+                    },
+                    onClick = { BackgroundKeepAlive.requestIgnoreBatteryOptimizations(context) },
                 )
                 ArrowPreference(
                     title = stringResource(R.string.data_backup_title),
