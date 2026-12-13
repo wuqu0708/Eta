@@ -1627,4 +1627,10 @@
   <plurals name="project_conversation_count">
     <item quantity="other">%1$d 条对话</item>
   </plurals>
+  <string name="user_question_title">请选择方案</string>
+  <string name="user_question_multi_hint">可多选</string>
+  <string name="user_question_other">其他（自定义填写）</string>
+  <string name="user_question_custom_hint">输入你自己的方案</string>
+  <string name="user_question_recommended">推荐</string>
+  <string name="user_question_submit">确认</string>
 </resources>

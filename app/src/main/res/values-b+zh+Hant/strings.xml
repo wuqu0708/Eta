@@ -1524,4 +1524,10 @@
   <plurals name="project_conversation_count">
     <item quantity="other">%1$d 則對話</item>
   </plurals>
+  <string name="user_question_title">請選擇方案</string>
+  <string name="user_question_multi_hint">可多選</string>
+  <string name="user_question_other">其他（自訂填寫）</string>
+  <string name="user_question_custom_hint">輸入你自己的方案</string>
+  <string name="user_question_recommended">推薦</string>
+  <string name="user_question_submit">確認</string>
 </resources>

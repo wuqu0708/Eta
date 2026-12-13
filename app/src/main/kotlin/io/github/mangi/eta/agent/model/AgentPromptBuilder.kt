@@ -192,6 +192,16 @@ internal object AgentPromptBuilder {
                 ),
             )
         }
+        // 二改：交互式方案选择卡使用指引。
+        add(
+            AgentMessage.system(
+                "遇到多个可行方案且需要用户拍板时，调用 `ask_user_question` 弹原生选择卡，" +
+                    "不要用纯文本罗列让用户自己回复。每题给 2~6 个明确选项，最多 4 题；" +
+                    "客户端会自动在末尾追加「其他（自定义填写）」，所以不要自己写「其他」项，" +
+                    "也不要写 A/B/C 前缀（客户端自动编号）。选项有明确优劣时把首选标记 recommended=true。" +
+                    "调用后本轮会暂停等待用户提交，不要在同一轮继续调其他工具。",
+            ),
+        )
         // 二改：规划-执行双模型协作。主模型负责出方案与验收，执行模型按方案落地。
         if (config.subagentTools && config.dualModelCollab) {
             add(

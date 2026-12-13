@@ -31,6 +31,8 @@ import io.github.mangi.eta.agent.terminal.RootShellTerminalController
 import io.github.mangi.eta.agent.terminal.TerminalExecutionContext
 import io.github.mangi.eta.agent.terminal.TerminalRuntime
 import io.github.mangi.eta.agent.terminal.linux.SharedFolderMounts
+import io.github.mangi.eta.agent.question.AgentUserQuestionToolCatalog
+import io.github.mangi.eta.agent.question.UserQuestionToolExecutor
 import io.github.mangi.eta.agent.tool.chat.AgentImageTools
 import io.github.mangi.eta.agent.tool.device.ActiveDisplayUnavailableException
 import io.github.mangi.eta.agent.tool.device.AgentStructuredDeviceTools
@@ -307,6 +309,8 @@ internal class AgentLocalTools(
                     },
                 )
                 in AgentFileToolCatalog.names -> textResult(terminalTool { terminalController.fileTool(toolCall.name, args) })
+                AgentUserQuestionToolCatalog.TOOL_NAME ->
+                    UserQuestionToolExecutor.execute(args)
                 "memory_get" -> textResult(memoryGet(args))
                 "memory_write" -> textResult(memoryWrite(args))
                 "skills_list" -> textResult(skillTools.list(args))

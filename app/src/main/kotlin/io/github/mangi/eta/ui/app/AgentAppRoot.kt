@@ -279,6 +279,22 @@ fun AgentAppRoot(
     var navigationResetKey by rememberSaveable { mutableIntStateOf(0) }
     val appViewModel = viewModel<AgentAppViewModel>()
     val agentState = appViewModel.state
+    // 二改：交互式方案选择卡。模型调用 ask_user_question 后本轮结束，
+    // 这里接管工具回传的 spec 弹原生选择框，用户提交后拼成普通消息继续对话。
+    var pendingQuestion by remember { mutableStateOf<UserQuestionPromptSpec?>(null) }
+    val consumedQuestionIds = remember { mutableStateOf(setOf<String>()) }
+    LaunchedEffect(agentState.homeState.messages) {
+        val latest = agentState.homeState.messages
+            .filterIsInstance<ToolActivityMessageUi>()
+            .lastOrNull { it.toolName == AgentUserQuestionToolCatalog.TOOL_NAME }
+            ?: return@LaunchedEffect
+        val raw = latest.command ?: return@LaunchedEffect
+        if (latest.id in consumedQuestionIds.value) return@LaunchedEffect
+        val spec = UserQuestionPromptSpec.decode(raw) ?: return@LaunchedEffect
+        if (spec.promptId in consumedQuestionIds.value) return@LaunchedEffect
+        consumedQuestionIds.value = consumedQuestionIds.value + spec.promptId
+        pendingQuestion = spec
+    }
     val skills = appViewModel.skills
     val memory = appViewModel.memory
     val permissionHealth = appViewModel.permissionHealth
@@ -1085,6 +1101,17 @@ fun AgentAppRoot(
         NavSwipeDirection.LeftToRight
     }
     ChatImagePreviewHost {
+        // 二改：模型请求用户拍板时弹出选择卡，提交后拼成普通消息继续对话。
+        pendingQuestion?.let { spec ->
+            UserQuestionDialog(
+                spec = spec,
+                onDismiss = { pendingQuestion = null },
+                onSubmit = { answer ->
+                    pendingQuestion = null
+                    agentState.sendCurrentMessage(answer)
+                },
+            )
+        }
         val previewer = LocalChatImagePreviewer.current
         LaunchedEffect(previewer, navigationResetKey) {
             snapshotFlow { backStack.lastOrNull() to settingsDetailStack.lastOrNull() }.collect {

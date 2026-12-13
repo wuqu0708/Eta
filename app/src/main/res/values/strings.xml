@@ -1653,4 +1653,10 @@
     <item quantity="one">%1$d chat</item>
     <item quantity="other">%1$d chats</item>
   </plurals>
+  <string name="user_question_title">Choose an Option</string>
+  <string name="user_question_multi_hint">Multiple answers allowed</string>
+  <string name="user_question_other">Other (custom input)</string>
+  <string name="user_question_custom_hint">Type your own answer</string>
+  <string name="user_question_recommended">Recommended</string>
+  <string name="user_question_submit">Confirm</string>
 </resources>
