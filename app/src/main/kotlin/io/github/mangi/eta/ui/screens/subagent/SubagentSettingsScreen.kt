@@ -29,12 +29,12 @@ import io.github.mangi.eta.ui.components.ScaffoldPage
 import io.github.mangi.eta.ui.components.currentGlassOverlayBackdrop
 import io.github.mangi.eta.ui.model.AgentModelPickerProjector
 import kotlinx.coroutines.launch
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.SmallTitle
-import top.yukonga.miuix.kmp.glass.GlassBottomSheet
-import top.yukonga.miuix.kmp.glass.GlassDropdownPreference
-import top.yukonga.miuix.kmp.preference.ArrowPreference
-import top.yukonga.miuix.kmp.preference.SwitchPreference
+import io.github.mangi.eta.ui.m3.Card
+import io.github.mangi.eta.ui.m3.SmallTitle
+import io.github.mangi.eta.ui.m3.GlassBottomSheet
+import io.github.mangi.eta.ui.m3.GlassDropdownPreference
+import io.github.mangi.eta.ui.m3.ArrowPreference
+import io.github.mangi.eta.ui.m3.SwitchPreference
 
 @Composable
 internal fun SubagentSettingsScreen(

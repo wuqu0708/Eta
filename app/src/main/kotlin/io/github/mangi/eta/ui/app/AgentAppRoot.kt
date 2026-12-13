@@ -142,11 +142,11 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.glass.GlassDialog
-import top.yukonga.miuix.kmp.glass.GlassDialogButton
-import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
-import top.yukonga.miuix.kmp.glass.GlassTextField
+import io.github.mangi.eta.ui.m3.Text
+import io.github.mangi.eta.ui.m3.GlassDialog
+import io.github.mangi.eta.ui.m3.GlassDialogButton
+import io.github.mangi.eta.ui.m3.GlassDialogButtonRole
+import io.github.mangi.eta.ui.m3.GlassTextField
 import top.yukonga.miuix.kmp.nav.core.NavDisplay
 import top.yukonga.miuix.kmp.nav.core.NavDisplayEffects
 import top.yukonga.miuix.kmp.nav.core.NavEntryBuilder
@@ -159,7 +159,7 @@ import top.yukonga.miuix.kmp.nav.transition.NavSwipeDirection
 import top.yukonga.miuix.kmp.nav.transition.NavTransition
 import top.yukonga.miuix.kmp.nav.transition.NavTransitions
 import top.yukonga.miuix.kmp.nav.transition.navGraphicsTransition
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.m3.MiuixTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import io.github.mangi.eta.ui.state.AgentAppState

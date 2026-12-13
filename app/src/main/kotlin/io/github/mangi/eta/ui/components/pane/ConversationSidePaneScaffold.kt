@@ -60,7 +60,7 @@ import io.github.mangi.eta.ui.model.ConversationPaneUiState
 import io.github.mangi.eta.ui.model.ConversationSummaryUi
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.m3.MiuixTheme
 import io.github.mangi.eta.ui.components.TopLayerHost
 import io.github.mangi.eta.ui.components.TopLayerState
 import androidx.compose.runtime.getValue

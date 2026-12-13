@@ -21,15 +21,15 @@ import androidx.compose.ui.unit.dp
 import io.github.mangi.eta.data.model.ProviderSetting
 import io.github.mangi.eta.data.provider.ProviderSourceRegistry
 import io.github.mangi.eta.ui.components.providerBrandLogoRes as sharedProviderBrandLogoRes
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.SmallTitle
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.symbol.Router
+import io.github.mangi.eta.ui.m3.Card
+import io.github.mangi.eta.ui.m3.Icon
+import io.github.mangi.eta.ui.m3.SmallTitle
+import io.github.mangi.eta.ui.m3.Text
+import io.github.mangi.eta.ui.flat.MiuixIcons
+import io.github.mangi.eta.ui.flat.Router
 import io.github.mangi.eta.ui.flat.squircleSurface
-import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.flat.rememberSymbolPainter
+import io.github.mangi.eta.ui.m3.MiuixTheme
 
 @Composable
 internal fun ProviderSection(

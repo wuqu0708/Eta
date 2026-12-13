@@ -31,12 +31,12 @@ import java.util.Date
 import java.util.Locale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
-import top.yukonga.miuix.kmp.basic.BasicComponent
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.InfiniteProgressIndicator
-import top.yukonga.miuix.kmp.basic.SmallTitle
-import top.yukonga.miuix.kmp.glass.GlassDialog
-import top.yukonga.miuix.kmp.preference.ArrowPreference
+import io.github.mangi.eta.ui.m3.BasicComponent
+import io.github.mangi.eta.ui.m3.Card
+import io.github.mangi.eta.ui.m3.InfiniteProgressIndicator
+import io.github.mangi.eta.ui.m3.SmallTitle
+import io.github.mangi.eta.ui.m3.GlassDialog
+import io.github.mangi.eta.ui.m3.ArrowPreference
 
 @Composable
 internal fun DataBackupScreen(

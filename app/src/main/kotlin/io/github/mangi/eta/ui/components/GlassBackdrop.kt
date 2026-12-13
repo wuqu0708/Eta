@@ -1,134 +1,69 @@
 package io.github.mangi.eta.ui.components
 
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextFieldColors
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Stable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.GraphicsLayerScope
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.layout.LayoutCoordinates
-import androidx.compose.ui.unit.Density
-import io.github.mangi.eta.ui.app.FLAT_UI
-import io.github.mangi.eta.ui.app.LocalGlassPageBackdrop
-import io.github.mangi.eta.ui.app.LocalGlassSceneBackdrop
-import top.yukonga.miuix.kmp.basic.TextFieldColors
-import top.yukonga.miuix.kmp.blur.Backdrop
-import top.yukonga.miuix.kmp.blur.LayerBackdrop
-import top.yukonga.miuix.kmp.blur.layerBackdrop
-import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
-import top.yukonga.miuix.kmp.glass.GlassTextFieldDefaults
-import androidx.compose.ui.unit.dp
-import top.yukonga.miuix.kmp.material.GlassColorBlendMode
-import top.yukonga.miuix.kmp.material.GlassColorLayer
-import top.yukonga.miuix.kmp.material.GlassMaterial
-import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 /**
- * 扁平模式（[FLAT_UI]）下整条玻璃链路短路：
+ * 玻璃链路占位（二改，扁平版）。
  *
- * - [rememberGlassBackdrop] 不申请 `CompositingStrategy.Offscreen` 离屏纹理；
- * - [captureGlassBackdrop] 退化为空 Modifier，页面不再每帧重绘整屏做折射采样；
- * - [DemandSceneBackdrop] 的 `isActive` 恒为 false，弹层不再启用渐进模糊分支。
+ * 原实现依赖 miuix 的 `LayerBackdrop` / `RuntimeShader` 做离屏折射采样；
+ * 扁平版把这整条链路删掉，只保留同名 API 让约 30 处调用点继续编译，运行时零成本：
  *
- * 直接收益是去掉 `RuntimeShader` 采样与两层全屏重绘，滚动时 GPU 与内存带宽占用显著下降。
+ * - 不再申请 `CompositingStrategy.Offscreen` 离屏纹理；
+ * - 不再每帧对整屏内容做折射采样；
+ * - 顶栏、侧栏、输入栏、弹层全部回落到调用方给的纯色填充。
+ *
+ * 这些函数都直接返回常量，Compose 不会为其建立任何绘制节点或重组作用域。
  */
 @Composable
 internal fun rememberGlassBackdrop(
-    containerColor: Color = MiuixTheme.colorScheme.surface,
-): LayerBackdrop? {
-    if (FLAT_UI) return null
-    if (!isRuntimeShaderSupported()) return null
-    return rememberLayerBackdrop {
-        drawRect(containerColor)
-        drawContent()
-    }
-}
+    @Suppress("UNUSED_PARAMETER") containerColor: Color = Color.Transparent,
+): Nothing? = null
 
-internal fun Modifier.captureGlassBackdrop(backdrop: LayerBackdrop?): Modifier =
-    if (backdrop == null || FLAT_UI) this else layerBackdrop(backdrop)
+internal fun Modifier.captureGlassBackdrop(
+    @Suppress("UNUSED_PARAMETER") backdrop: Any?,
+): Modifier = this
+
+@Composable
+internal fun rememberCompositeGlassBackdrop(
+    @Suppress("UNUSED_PARAMETER") baseBackdrop: Any?,
+    @Suppress("UNUSED_PARAMETER") fallbackColor: Color = Color.Transparent,
+): Pair<Nothing?, Modifier> = null to Modifier
 
 /**
- * 按需录制根场景的 Backdrop 代理：仅当弹窗、底部抽屉或气泡菜单实际采样时才将根容器
- * 挂载到 `layerBackdrop`，避免常态列表滚动与页面转场每帧额外重绘整屏离屏纹理。
- *
- * 扁平模式下恒为非活跃，只保留兜底实色。
+ * 场景 Backdrop 占位：`isActive` 恒为 false，调用方不会启用任何模糊分支。
  */
-@Stable
 internal class DemandSceneBackdrop(
-    private val delegate: Backdrop,
-    @Volatile
-    var fallbackColor: Color = Color.Transparent,
-) : Backdrop {
-
+    @Suppress("UNUSED_PARAMETER") delegate: Any?,
+    val fallbackColor: Color = Color.Transparent,
+) {
     val isActive: Boolean get() = false
-
-    override val isCoordinatesDependent: Boolean
-        get() = delegate.isCoordinatesDependent
-
-    override val offsetResidualX: Float
-        get() = delegate.offsetResidualX
-
-    override val offsetResidualY: Float
-        get() = delegate.offsetResidualY
 
     fun setDelegateAttached(@Suppress("UNUSED_PARAMETER") attached: Boolean) = Unit
 
     fun refreshIdleState(@Suppress("UNUSED_PARAMETER") nowNanos: Long = System.nanoTime()) = Unit
-
-    override fun DrawScope.drawBackdrop(
-        @Suppress("UNUSED_PARAMETER") density: Density,
-        @Suppress("UNUSED_PARAMETER") coordinates: LayoutCoordinates?,
-        @Suppress("UNUSED_PARAMETER") layerBlock: (GraphicsLayerScope.() -> Unit)?,
-        @Suppress("UNUSED_PARAMETER") downscaleFactor: Float,
-    ) {
-        // 扁平模式没有折射采样；仅在给了兜底色时铺一层实色。
-        if (fallbackColor.alpha > 0f) drawRect(fallbackColor)
-    }
 }
 
 @Composable
-internal fun currentGlassOverlayBackdrop(): Backdrop? =
-    LocalGlassSceneBackdrop.current ?: LocalGlassPageBackdrop.current
+internal fun currentGlassOverlayBackdrop(): Nothing? = null
 
 /**
- * 弹窗内输入框底色（二改）。
- *
- * 原实现直接复用 `GlassTextFieldDefaults` 的半透明通透底色，扁平模式下会透出下层内容。
- * 这里改为不透明的 Material 纯色卡片底，观感对齐 PiliPlus 的输入框。
+ * 弹窗内输入框底色（二改）：不透明的 Material 纯色卡片底。
  */
 @Composable
 internal fun glassOverlayFieldBackgroundColor(): Color =
-    MiuixTheme.colorScheme.surfaceContainerHigh
+    MaterialTheme.colorScheme.surfaceContainerHigh
 
 /**
  * 弹窗内输入框配色（二改）：底色纯色不透明，不透出下层内容。
  */
 @Composable
 internal fun glassOverlayTextFieldColors(): TextFieldColors =
-    GlassTextFieldDefaults.textFieldColors().copy(
-        backgroundColor = MiuixTheme.colorScheme.surfaceContainerHigh,
+    OutlinedTextFieldDefaults.colors(
+        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
     )
-
-
-/**
- * 扁平材质（二改）：把 miuix 玻璃组件的 `blurRadius` 压到 0，只保留纯色叠加层。
- *
- * `GlassDialog` / `GlassBottomSheet` 这类库组件即使 `backdrop` 传 null，
- * 自身仍会用 [top.yukonga.miuix.kmp.material.GlassMaterials] 的默认材质做模糊。
- * 传这个材质可以彻底去掉那层模糊，视觉收敛为「实色 + 描边」。
- *
- * 颜色层全部置透明，由调用方的 containerColor / fillColor 决定最终底色。
- */
-@Composable
-internal fun flatGlassMaterial(): GlassMaterial {
-    // 三层颜色全透明 + blurRadius=0：miuix 组件不再做任何模糊与混色，
-    // 底色完全由调用方的 containerColor / fillColor 决定。
-    val transparentLayer = GlassColorLayer(Color.Transparent, GlassColorBlendMode.SrcOver)
-    return GlassMaterial(
-        blurRadius = 0.dp,
-        first = transparentLayer,
-        second = transparentLayer,
-        third = transparentLayer,
-    )
-}

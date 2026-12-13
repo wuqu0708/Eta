@@ -86,25 +86,25 @@ import io.github.mangi.eta.ui.navigation.AppRoute
 import io.github.mangi.eta.ui.navigation.NewProviderType
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import top.yukonga.miuix.kmp.basic.BasicComponent
-import top.yukonga.miuix.kmp.basic.Checkbox
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.IconButton
-import top.yukonga.miuix.kmp.basic.InputField
-import top.yukonga.miuix.kmp.basic.SmallTitle
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.glass.GlassDialog
-import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.symbol.Add
-import top.yukonga.miuix.kmp.icon.symbol.CollapseList
-import top.yukonga.miuix.kmp.icon.symbol.ExpandList
-import top.yukonga.miuix.kmp.icon.symbol.GlobalVpn
-import top.yukonga.miuix.kmp.icon.symbol.ListView
-import top.yukonga.miuix.kmp.icon.symbol.Ok
-import top.yukonga.miuix.kmp.icon.symbol.Sort1
-import top.yukonga.miuix.kmp.preference.ArrowPreference
-import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.m3.BasicComponent
+import androidx.compose.material3.Checkbox
+import io.github.mangi.eta.ui.m3.Icon
+import io.github.mangi.eta.ui.m3.IconButton
+import io.github.mangi.eta.ui.m3.InputField
+import io.github.mangi.eta.ui.m3.SmallTitle
+import io.github.mangi.eta.ui.m3.Text
+import io.github.mangi.eta.ui.m3.GlassDialog
+import io.github.mangi.eta.ui.flat.MiuixIcons
+import io.github.mangi.eta.ui.flat.Add
+import io.github.mangi.eta.ui.flat.CollapseList
+import io.github.mangi.eta.ui.flat.ExpandList
+import io.github.mangi.eta.ui.flat.GlobalVpn
+import io.github.mangi.eta.ui.flat.ListView
+import io.github.mangi.eta.ui.flat.Ok
+import io.github.mangi.eta.ui.flat.Sort1
+import io.github.mangi.eta.ui.m3.ArrowPreference
+import io.github.mangi.eta.ui.flat.rememberSymbolPainter
+import io.github.mangi.eta.ui.m3.MiuixTheme
 
 // 顶部 header_controls (index 0) 与 primary_title (index 1) 在排序期间始终常驻，保证首行索引稳定。
 private const val REORDER_FIRST_ITEM_INDEX = 2

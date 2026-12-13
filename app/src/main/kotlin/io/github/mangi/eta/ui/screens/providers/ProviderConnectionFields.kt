@@ -24,17 +24,17 @@ import io.github.mangi.eta.data.provider.allowedProtocols
 import io.github.mangi.eta.ui.components.GlassSpinnerPreference
 import io.github.mangi.eta.ui.components.SecureTextField
 import io.github.mangi.eta.ui.components.rememberDraftTextFieldState
-import top.yukonga.miuix.kmp.basic.DropdownItem
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.IconButton
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextField
-import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.symbol.Hide
-import top.yukonga.miuix.kmp.icon.symbol.Show
-import top.yukonga.miuix.kmp.preference.SwitchPreference
-import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.m3.DropdownItem
+import io.github.mangi.eta.ui.m3.Icon
+import io.github.mangi.eta.ui.m3.IconButton
+import io.github.mangi.eta.ui.m3.Text
+import io.github.mangi.eta.ui.m3.TextField
+import io.github.mangi.eta.ui.flat.MiuixIcons
+import io.github.mangi.eta.ui.flat.Hide
+import io.github.mangi.eta.ui.flat.Show
+import io.github.mangi.eta.ui.m3.SwitchPreference
+import io.github.mangi.eta.ui.flat.rememberSymbolPainter
+import io.github.mangi.eta.ui.m3.MiuixTheme
 
 @Composable
 internal fun ProviderConnectionFields(

@@ -38,21 +38,21 @@ import io.github.mangi.eta.ui.layout.MaxPageContentWidth
 import io.github.mangi.eta.ui.layout.adaptiveGridColumnCount
 import io.github.mangi.eta.ui.navigation.AppRoute
 import io.github.mangi.eta.ui.state.CharacterLibraryStore
-import top.yukonga.miuix.kmp.basic.ButtonDefaults
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.InfiniteProgressIndicator
-import top.yukonga.miuix.kmp.basic.InputField
+import io.github.mangi.eta.ui.m3.ButtonDefaults
+import io.github.mangi.eta.ui.m3.Card
+import io.github.mangi.eta.ui.m3.InfiniteProgressIndicator
+import io.github.mangi.eta.ui.m3.InputField
 import top.yukonga.miuix.kmp.basic.SearchBar
-import top.yukonga.miuix.kmp.basic.SmallTitle
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextButton
-import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.symbol.Add
-import top.yukonga.miuix.kmp.icon.symbol.Contacts
-import top.yukonga.miuix.kmp.icon.symbol.ErrorCorrection
-import top.yukonga.miuix.kmp.icon.symbol.Import
-import top.yukonga.miuix.kmp.preference.ArrowPreference
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.m3.SmallTitle
+import io.github.mangi.eta.ui.m3.Text
+import io.github.mangi.eta.ui.m3.TextButton
+import io.github.mangi.eta.ui.flat.MiuixIcons
+import io.github.mangi.eta.ui.flat.Add
+import io.github.mangi.eta.ui.flat.Contacts
+import io.github.mangi.eta.ui.flat.ErrorCorrection
+import io.github.mangi.eta.ui.flat.Import
+import io.github.mangi.eta.ui.m3.ArrowPreference
+import io.github.mangi.eta.ui.m3.MiuixTheme
 
 internal val CharacterCardPadding = 12.dp
 private val CharacterGridSpacing = 12.dp

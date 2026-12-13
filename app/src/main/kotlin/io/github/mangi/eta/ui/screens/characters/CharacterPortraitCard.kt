@@ -30,17 +30,17 @@ import androidx.compose.ui.unit.dp
 import io.github.mangi.eta.R
 import io.github.mangi.eta.agent.roleplay.CharacterProfile
 import io.github.mangi.eta.ui.components.CharacterAvatar
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.symbol.Add
-import top.yukonga.miuix.kmp.icon.symbol.Favorites
-import top.yukonga.miuix.kmp.icon.symbol.FavoritesFill
-import top.yukonga.miuix.kmp.icon.symbol.Import
+import io.github.mangi.eta.ui.m3.Icon
+import io.github.mangi.eta.ui.m3.Text
+import io.github.mangi.eta.ui.flat.MiuixIcons
+import io.github.mangi.eta.ui.flat.Add
+import io.github.mangi.eta.ui.flat.Favorites
+import io.github.mangi.eta.ui.flat.FavoritesFill
+import io.github.mangi.eta.ui.flat.Import
 import io.github.mangi.eta.ui.flat.squircleBorder
 import io.github.mangi.eta.ui.flat.squircleClip
-import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.flat.rememberSymbolPainter
+import io.github.mangi.eta.ui.m3.MiuixTheme
 
 /** 角色卡竖版比例与原版角色卡图一致（2:3），裁剪时保留人物上半身。 */
 internal const val CharacterPortraitAspect = 2f / 3f

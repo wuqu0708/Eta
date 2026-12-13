@@ -101,17 +101,17 @@ import kotlin.math.sqrt
 import kotlin.math.tanh
 import kotlin.random.Random
 import kotlinx.coroutines.launch
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.IconButton
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.symbol.Close1
-import top.yukonga.miuix.kmp.icon.symbol.Mic
-import top.yukonga.miuix.kmp.icon.symbol.Ok
+import io.github.mangi.eta.ui.m3.Icon
+import io.github.mangi.eta.ui.m3.IconButton
+import io.github.mangi.eta.ui.m3.Text
+import io.github.mangi.eta.ui.flat.MiuixIcons
+import io.github.mangi.eta.ui.flat.Close1
+import io.github.mangi.eta.ui.flat.Mic
+import io.github.mangi.eta.ui.flat.Ok
 import io.github.mangi.eta.ui.flat.squircleBorder
 import io.github.mangi.eta.ui.flat.squircleSurface
-import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.flat.rememberSymbolPainter
+import io.github.mangi.eta.ui.m3.MiuixTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 

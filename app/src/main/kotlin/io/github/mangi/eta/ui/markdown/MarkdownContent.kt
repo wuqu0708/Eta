@@ -63,23 +63,23 @@ import io.github.mangi.eta.ui.components.EtaMonospace
 import io.github.mangi.eta.ui.components.StatusSuccess
 import io.github.mangi.eta.ui.components.StatusWarning
 import kotlinx.coroutines.delay
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.IconButton
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.symbol.Copy
-import top.yukonga.miuix.kmp.icon.symbol.Error2
-import top.yukonga.miuix.kmp.icon.symbol.Feedback2
-import top.yukonga.miuix.kmp.icon.symbol.Info
-import top.yukonga.miuix.kmp.icon.symbol.Ok
-import top.yukonga.miuix.kmp.icon.symbol.QuickNotes
-import top.yukonga.miuix.kmp.icon.symbol.Report
+import io.github.mangi.eta.ui.m3.Icon
+import io.github.mangi.eta.ui.m3.IconButton
+import io.github.mangi.eta.ui.m3.Text
+import io.github.mangi.eta.ui.flat.MiuixIcons
+import io.github.mangi.eta.ui.flat.Copy
+import io.github.mangi.eta.ui.flat.Error2
+import io.github.mangi.eta.ui.flat.Feedback2
+import io.github.mangi.eta.ui.flat.Info
+import io.github.mangi.eta.ui.flat.Ok
+import io.github.mangi.eta.ui.flat.QuickNotes
+import io.github.mangi.eta.ui.flat.Report
 import io.github.mangi.eta.ui.flat.squircleBorder
 import io.github.mangi.eta.ui.flat.squircleClip
 import io.github.mangi.eta.ui.flat.squircleSurface
-import top.yukonga.miuix.kmp.symbol.VariableSymbol
-import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.flat.VariableSymbol
+import io.github.mangi.eta.ui.flat.rememberSymbolPainter
+import io.github.mangi.eta.ui.m3.MiuixTheme
 
 /**
  * 绘制一份已解析的 [MarkdownDocument]。

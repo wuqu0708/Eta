@@ -24,15 +24,15 @@ import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.EtaMonospace
 import io.github.mangi.eta.ui.components.StatusSuccess
 import io.github.mangi.eta.ui.components.currentGlassOverlayBackdrop
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.glass.GlassDialog
-import top.yukonga.miuix.kmp.glass.GlassDialogButton
-import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
-import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.symbol.Close1
-import top.yukonga.miuix.kmp.icon.symbol.Refresh
+import io.github.mangi.eta.ui.m3.Text
+import io.github.mangi.eta.ui.m3.GlassDialog
+import io.github.mangi.eta.ui.m3.GlassDialogButton
+import io.github.mangi.eta.ui.m3.GlassDialogButtonRole
+import io.github.mangi.eta.ui.flat.MiuixIcons
+import io.github.mangi.eta.ui.flat.Close1
+import io.github.mangi.eta.ui.flat.Refresh
 import io.github.mangi.eta.ui.flat.squircleBackground
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.m3.MiuixTheme
 
 @Immutable
 internal data class SessionDialogRow(

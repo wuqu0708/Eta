@@ -16,10 +16,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.mangi.eta.R
 import io.github.mangi.eta.data.model.ProviderAuthModes
-import top.yukonga.miuix.kmp.basic.BasicComponent
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextButton
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.m3.BasicComponent
+import io.github.mangi.eta.ui.m3.Text
+import io.github.mangi.eta.ui.m3.TextButton
+import io.github.mangi.eta.ui.m3.MiuixTheme
 
 @Composable
 internal fun ProviderAccountControls(

@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.sp
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import top.yukonga.miuix.kmp.basic.Text
+import io.github.mangi.eta.ui.m3.Text
 
 /** 角色在对话与列表中的身份信息；头像路径为空时用名字生成字标头像。 */
 @Immutable

@@ -43,27 +43,27 @@ import io.github.mangi.eta.R
 import io.github.mangi.eta.agent.browser.BrowserSessionSnapshot
 import io.github.mangi.eta.ui.components.TopLayer
 import io.github.mangi.eta.ui.components.currentGlassOverlayBackdrop
-import top.yukonga.miuix.kmp.basic.DropdownItem
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.IconButton
-import top.yukonga.miuix.kmp.basic.Text
+import io.github.mangi.eta.ui.m3.DropdownItem
+import io.github.mangi.eta.ui.m3.Icon
+import io.github.mangi.eta.ui.m3.IconButton
+import io.github.mangi.eta.ui.m3.Text
 import top.yukonga.miuix.kmp.glass.GlassPopupItem
 import top.yukonga.miuix.kmp.glass.GlassTransformPopup
 import top.yukonga.miuix.kmp.glass.glassPopupAnchor
 import top.yukonga.miuix.kmp.glass.glassPopupAnchorContent
 import top.yukonga.miuix.kmp.glass.rememberGlassPopupAnchor
-import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.symbol.Back
-import top.yukonga.miuix.kmp.icon.symbol.Close1
-import top.yukonga.miuix.kmp.icon.symbol.GlobalVpn
-import top.yukonga.miuix.kmp.icon.symbol.Lock
-import top.yukonga.miuix.kmp.icon.symbol.More
-import top.yukonga.miuix.kmp.icon.symbol.NextForward
-import top.yukonga.miuix.kmp.icon.symbol.Refresh
+import io.github.mangi.eta.ui.flat.MiuixIcons
+import io.github.mangi.eta.ui.flat.Back
+import io.github.mangi.eta.ui.flat.Close1
+import io.github.mangi.eta.ui.flat.GlobalVpn
+import io.github.mangi.eta.ui.flat.Lock
+import io.github.mangi.eta.ui.flat.More
+import io.github.mangi.eta.ui.flat.NextForward
+import io.github.mangi.eta.ui.flat.Refresh
 import io.github.mangi.eta.ui.flat.squircleSurface
-import top.yukonga.miuix.kmp.symbol.VariableSymbol
-import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.flat.VariableSymbol
+import io.github.mangi.eta.ui.flat.rememberSymbolPainter
+import io.github.mangi.eta.ui.m3.MiuixTheme
 
 @Composable
 internal fun BrowserAddressBar(

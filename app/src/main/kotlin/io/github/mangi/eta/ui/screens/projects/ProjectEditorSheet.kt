@@ -58,20 +58,20 @@ import io.github.mangi.eta.ui.app.LocalAppearanceSettings
 import io.github.mangi.eta.ui.components.flatGlassMaterial
 import io.github.mangi.eta.ui.components.EtaMonospace
 import io.github.mangi.eta.ui.components.currentGlassOverlayBackdrop
-import top.yukonga.miuix.kmp.basic.ButtonDefaults
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextButton
-import top.yukonga.miuix.kmp.glass.GlassBottomSheet
-import top.yukonga.miuix.kmp.glass.GlassTextField
-import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.symbol.AddFolder
-import top.yukonga.miuix.kmp.icon.symbol.ChevronForward
-import top.yukonga.miuix.kmp.icon.symbol.Folder
-import top.yukonga.miuix.kmp.icon.symbol.Remove2
+import io.github.mangi.eta.ui.m3.ButtonDefaults
+import io.github.mangi.eta.ui.m3.Icon
+import io.github.mangi.eta.ui.m3.Text
+import io.github.mangi.eta.ui.m3.TextButton
+import io.github.mangi.eta.ui.m3.GlassBottomSheet
+import io.github.mangi.eta.ui.m3.GlassTextField
+import io.github.mangi.eta.ui.flat.MiuixIcons
+import io.github.mangi.eta.ui.flat.AddFolder
+import io.github.mangi.eta.ui.flat.ChevronForward
+import io.github.mangi.eta.ui.flat.Folder
+import io.github.mangi.eta.ui.flat.Remove2
 import io.github.mangi.eta.ui.flat.squircleSurface
-import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.flat.rememberSymbolPainter
+import io.github.mangi.eta.ui.m3.MiuixTheme
 
 internal data class ProjectEditorDraft(
     val name: String,

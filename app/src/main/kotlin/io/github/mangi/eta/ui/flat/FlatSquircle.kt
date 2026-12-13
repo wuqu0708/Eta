@@ -118,3 +118,16 @@ internal fun Modifier.squircleBorder(
     color,
     RoundedCornerShape(topStart = topStart, topEnd = topEnd, bottomEnd = bottomEnd, bottomStart = bottomStart),
 )
+
+
+/**
+ * miuix `GlassShape` 的 Material 圆角替代（二改）。
+ *
+ * miuix 的 `GlassShape(radius)` 内部同样是超椭圆；输入框、胶囊按钮等直接用它在
+ * `shape =` 参数上，绕过了 squircleXxx Modifier，所以必须一并替换。
+ *
+ * 这里直接返回标准 [RoundedCornerShape]，并**收窄半径**——miuix 习惯用大圆角/胶囊，
+ * Material 3 用中小圆角，这也是「米味」最明显的来源之一。
+ */
+internal fun GlassShape(radius: Dp): CornerBasedShape =
+    RoundedCornerShape((radius.value * 0.6f).dp)

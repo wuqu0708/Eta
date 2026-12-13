@@ -75,7 +75,7 @@ import io.github.mangi.eta.R
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import top.yukonga.miuix.kmp.basic.Text
+import io.github.mangi.eta.ui.m3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 

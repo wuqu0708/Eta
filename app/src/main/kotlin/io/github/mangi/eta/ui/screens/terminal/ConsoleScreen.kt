@@ -50,9 +50,9 @@ import io.github.mangi.eta.ui.components.EtaMonospace
 import io.github.mangi.eta.ui.layout.horizontalCutoutPadding
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.symbol.Computer
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.flat.MiuixIcons
+import io.github.mangi.eta.ui.flat.Computer
+import io.github.mangi.eta.ui.m3.MiuixTheme
 
 /** 终端入口：PTY 可用时默认进入交互式控制台，块式终端作为“跑一条命令看结果”的简洁模式。 */
 @Composable

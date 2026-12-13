@@ -13,9 +13,9 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import top.yukonga.miuix.kmp.basic.Text
+import io.github.mangi.eta.ui.m3.Text
 import io.github.mangi.eta.ui.flat.squircleSurface
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.m3.MiuixTheme
 
 /**
  * 可选中的胶囊标签：用于筛选与少量互斥/多选项。

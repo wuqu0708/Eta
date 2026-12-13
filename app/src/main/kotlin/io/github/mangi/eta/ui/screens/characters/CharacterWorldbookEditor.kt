@@ -20,13 +20,13 @@ import io.github.mangi.eta.R
 import io.github.mangi.eta.agent.roleplay.CharacterBookEntryDraft
 import io.github.mangi.eta.agent.roleplay.CharacterWorldbook
 import io.github.mangi.eta.ui.state.CharacterLibraryStore
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.Switch
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextButton
-import top.yukonga.miuix.kmp.preference.ArrowPreference
-import top.yukonga.miuix.kmp.preference.SwitchPreference
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.m3.Card
+import androidx.compose.material3.Switch
+import io.github.mangi.eta.ui.m3.Text
+import io.github.mangi.eta.ui.m3.TextButton
+import io.github.mangi.eta.ui.m3.ArrowPreference
+import io.github.mangi.eta.ui.m3.SwitchPreference
+import io.github.mangi.eta.ui.m3.MiuixTheme
 
 @Composable
 private fun CharacterWorldbookEntryEditor(

@@ -12,8 +12,8 @@ import io.github.mangi.eta.agent.mcp.server.EtaMcpServerHost
 import io.github.mangi.eta.ui.components.ListEmptyState
 import io.github.mangi.eta.ui.components.ScaffoldPage
 import io.github.mangi.eta.ui.screens.scheduled.ScheduledTaskUiFormatting
-import top.yukonga.miuix.kmp.basic.BasicComponent
-import top.yukonga.miuix.kmp.basic.Card
+import io.github.mangi.eta.ui.m3.BasicComponent
+import io.github.mangi.eta.ui.m3.Card
 
 /** 调用记录只在内存中保留，页面只展示最近 24 小时。 */
 internal const val MCP_CALLS_WINDOW_MS = 24L * 60 * 60 * 1000

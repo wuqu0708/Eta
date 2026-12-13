@@ -5,7 +5,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import top.yukonga.miuix.kmp.symbol.VariableSymbol
+import io.github.mangi.eta.ui.flat.VariableSymbol
 import top.yukonga.miuix.kmp.symbol.toImageVector
 
 /**

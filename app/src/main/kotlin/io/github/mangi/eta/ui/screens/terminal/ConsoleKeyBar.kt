@@ -48,18 +48,18 @@ import io.github.mangi.eta.agent.terminal.TerminalModifiers
 import io.github.mangi.eta.ui.components.EtaMonospace
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.symbol.CollapseList
-import top.yukonga.miuix.kmp.icon.symbol.ExpandList
-import top.yukonga.miuix.kmp.icon.symbol.Keyboard
-import top.yukonga.miuix.kmp.icon.symbol.Paste
-import top.yukonga.miuix.kmp.icon.symbol.Reset
+import io.github.mangi.eta.ui.m3.Icon
+import io.github.mangi.eta.ui.m3.Text
+import io.github.mangi.eta.ui.flat.MiuixIcons
+import io.github.mangi.eta.ui.flat.CollapseList
+import io.github.mangi.eta.ui.flat.ExpandList
+import io.github.mangi.eta.ui.flat.Keyboard
+import io.github.mangi.eta.ui.flat.Paste
+import io.github.mangi.eta.ui.flat.Reset
 import io.github.mangi.eta.ui.flat.squircleBackground
-import top.yukonga.miuix.kmp.symbol.VariableSymbol
-import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.flat.VariableSymbol
+import io.github.mangi.eta.ui.flat.rememberSymbolPainter
+import io.github.mangi.eta.ui.m3.MiuixTheme
 
 internal enum class StickyModifier { OFF, ONCE, LOCKED }
 

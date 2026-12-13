@@ -9,11 +9,11 @@ import io.github.mangi.eta.ui.app.FLAT_UI
 import io.github.mangi.eta.ui.app.LocalHorizontalCutoutSides
 import io.github.mangi.eta.ui.layout.horizontalCutoutPadding
 import io.github.mangi.eta.ui.layout.rememberIsWideScreen
-import top.yukonga.miuix.kmp.basic.ScrollBehavior
+import io.github.mangi.eta.ui.m3.ScrollBehavior
 import top.yukonga.miuix.kmp.blur.Backdrop
 import top.yukonga.miuix.kmp.glass.GlassTopAppBar
 import top.yukonga.miuix.kmp.glass.GlassTopAppBarDefaults
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.m3.MiuixTheme
 
 /**
  * 自适应 OS4 玻璃顶栏：宽屏固定小标题，手机使用可折叠大标题；

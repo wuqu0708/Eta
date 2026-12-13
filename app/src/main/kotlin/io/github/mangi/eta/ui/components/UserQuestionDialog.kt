@@ -26,11 +26,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.mangi.eta.R
 import io.github.mangi.eta.agent.question.UserQuestionPromptSpec
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.glass.GlassDialog
-import top.yukonga.miuix.kmp.glass.GlassDialogButton
-import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.m3.Text
+import io.github.mangi.eta.ui.m3.GlassDialog
+import io.github.mangi.eta.ui.m3.GlassDialogButton
+import io.github.mangi.eta.ui.m3.GlassDialogButtonRole
+import io.github.mangi.eta.ui.m3.MiuixTheme
 
 /**
  * 交互式方案选择卡（二改）。

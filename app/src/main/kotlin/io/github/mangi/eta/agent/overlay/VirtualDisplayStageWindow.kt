@@ -40,8 +40,8 @@ import androidx.compose.ui.unit.sp
 import io.github.mangi.eta.agent.virtualdisplay.VirtualDisplaySnapshot
 import kotlin.math.hypot
 import kotlin.math.roundToInt
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.m3.Text
+import io.github.mangi.eta.ui.m3.MiuixTheme
 
 /**
  * 虚拟屏预览独立浮窗（二改）。

@@ -19,12 +19,12 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextFieldColors
-import top.yukonga.miuix.kmp.basic.TextFieldDefaults
+import io.github.mangi.eta.ui.m3.Text
+import io.github.mangi.eta.ui.m3.TextFieldColors
+import io.github.mangi.eta.ui.m3.TextFieldDefaults
 import io.github.mangi.eta.ui.flat.squircleBackground
 import io.github.mangi.eta.ui.flat.squircleBorder
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.m3.MiuixTheme
 
 @Composable
 internal fun SecureTextField(

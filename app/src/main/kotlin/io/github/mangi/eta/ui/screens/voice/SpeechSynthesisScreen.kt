@@ -19,10 +19,10 @@ import io.github.mangi.eta.data.model.TtsProvider
 import io.github.mangi.eta.ui.components.ScaffoldPage
 import io.github.mangi.eta.ui.components.SettingsTextField
 import io.github.mangi.eta.ui.components.currentGlassOverlayBackdrop
-import top.yukonga.miuix.kmp.basic.BasicComponent
-import top.yukonga.miuix.kmp.basic.BasicComponentDefaults
-import top.yukonga.miuix.kmp.glass.GlassDropdownPreference
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.m3.BasicComponent
+import io.github.mangi.eta.ui.m3.BasicComponentDefaults
+import io.github.mangi.eta.ui.m3.GlassDropdownPreference
+import io.github.mangi.eta.ui.m3.MiuixTheme
 import io.github.mangi.eta.ui.components.SpeechLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue

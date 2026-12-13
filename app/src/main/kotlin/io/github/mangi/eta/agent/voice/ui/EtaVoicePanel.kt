@@ -87,7 +87,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.anim.folmeSpring
-import top.yukonga.miuix.kmp.basic.Text
+import io.github.mangi.eta.ui.m3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 

@@ -10,7 +10,7 @@ import io.github.mangi.eta.R
 import io.github.mangi.eta.data.model.TtsProvider
 import io.github.mangi.eta.ui.components.GlassSpinnerPreference
 import io.github.mangi.eta.ui.components.SettingsTextField
-import top.yukonga.miuix.kmp.basic.DropdownItem
+import io.github.mangi.eta.ui.m3.DropdownItem
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 

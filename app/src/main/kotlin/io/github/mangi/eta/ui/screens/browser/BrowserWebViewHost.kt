@@ -8,7 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.viewinterop.AndroidView
 import io.github.mangi.eta.agent.browser.AgentBrowserSession
-import top.yukonga.miuix.kmp.theme.MiuixTheme
+import io.github.mangi.eta.ui.m3.MiuixTheme
 
 @Composable
 internal fun BrowserWebViewHost(session: AgentBrowserSession, modifier: Modifier = Modifier) {

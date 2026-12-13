@@ -36,7 +36,7 @@ import io.github.mangi.eta.R
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import top.yukonga.miuix.kmp.basic.Text
+import io.github.mangi.eta.ui.m3.Text
 
 private val assistantSuggestionResIds = listOf(
     R.string.voice_i18n_suggestion_summarize_screen,
