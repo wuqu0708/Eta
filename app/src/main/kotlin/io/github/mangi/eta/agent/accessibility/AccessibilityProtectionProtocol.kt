@@ -30,7 +30,17 @@ internal object AccessibilityProtectionProtocol {
     const val SETTING_NAME = "eta_accessibility_protection_enabled"
     const val DEFAULT_ENABLED = false
 
-    const val HEALTH_AUTHORITY = "io.github.mangi.eta.accessibility.health"
+    /**
+     * Provider authority（二改）。
+     *
+     * 原实现硬编码主线包名，导致 coexistent 变体（如 .flash、.flatnext）安装时报
+     * `INSTALL_FAILED_CONFLICTING_PROVIDER`。改为从 BuildConfig 推导，与 Manifest 的
+     * `${applicationId}.accessibility.health` 保持一致。
+     */
+    val HEALTH_AUTHORITY: String by lazy {
+        runCatching { "${io.github.mangi.eta.BuildConfig.APPLICATION_ID}.accessibility.health" }
+            .getOrDefault("io.github.mangi.eta.accessibility.health")
+    }
     const val HEALTH_METHOD = "accessibility_health"
     const val VIRTUAL_DISPLAY_SURFACE_METHOD = "virtual_display_surface"
     const val EXTRA_SURFACE_TOKEN = "surface_token"
