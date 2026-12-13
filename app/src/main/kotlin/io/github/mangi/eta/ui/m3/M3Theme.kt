@@ -67,6 +67,7 @@ internal object MiuixTheme {
                 inverseSurface = c.inverseSurface,
                 inverseOnSurface = c.inverseOnSurface,
                 scrim = c.scrim,
+                disabledOnSecondaryVariant = c.onSurface.copy(alpha = 0.38f),
             )
         }
 }
@@ -119,6 +120,8 @@ internal data class MiuixColorScheme(
     val inverseSurface: Color,
     val inverseOnSurface: Color,
     val scrim: Color,
+    /** miuix 旧字段：禁用态次级配色。 */
+    val disabledOnSecondaryVariant: Color,
 )
 
 /** Material 3 圆角阶梯，替代 miuix 的超椭圆默认值。 */
