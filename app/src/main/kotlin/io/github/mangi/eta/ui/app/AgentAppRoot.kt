@@ -602,14 +602,13 @@ fun AgentAppRoot(
             onOpenSettings = { pushRoute(AppRoute.Settings) },
             onOpenModelProviders = { pushRoute(AppRoute.ModelProviders) },
             homeTitle = if (isHome) agentState.currentConversationTitle else null,
-            homeCharacter = if (isHome) agentState.homeState.roleplayChatUi() else null,
+            // 二改：角色扮演功能已移除，首页不再展示角色信息。
+            homeCharacter = null,
             homeModelPickerState = if (isHome) agentState.modelPickerState else null,
             isHomeStreaming = isHome && agentState.homeState.isStreaming,
             hasPermissionAttention = isHome && hasPermissionAttention,
             onHomeModelSelected = agentState::selectModel,
-            onOpenCharacter = {
-                agentState.homeState.roleplay?.let { pushRoute(AppRoute.CharacterDetail(it.characterId)) }
-            },
+            onOpenCharacter = {},
             onHomeNewConversationInContext = if (isHome) {
                 { createConversation(projectId = currentProject?.id) }
             } else null,
