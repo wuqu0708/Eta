@@ -29,6 +29,7 @@ import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import io.github.mangi.eta.agent.accessibility.AgentAccessibilityService
 import io.github.mangi.eta.agent.overlay.AgentOverlayClearance
+import io.github.mangi.eta.agent.overlay.VirtualDisplayStageWindow
 import io.github.mangi.eta.agent.overlay.AgentOverlayDockGeometry
 import io.github.mangi.eta.agent.overlay.AgentOverlayDockStore
 import io.github.mangi.eta.agent.overlay.AgentOverlayPhase
@@ -79,6 +80,9 @@ internal class AgentRuntimeOverlayHost(
 ) {
 
     private var windowManager: WindowManager? = null
+
+    /** 虚拟屏预览独立浮窗（可自由拖动/缩放）。懒创建，仅在虚拟屏有画面时存在。 */
+    private var stageWindow: VirtualDisplayStageWindow? = null
     /** 常驻全屏视觉与展开态舞台窗口（尺寸恒定，收起态触摸穿透，展开态接收舞台交互）。 */
     internal var capsuleView: ComposeView? = null
     /** 收起态专用的零绘制隐形触控热区代理窗口（仅覆盖胶囊/挂件局部区域）。 */
@@ -226,6 +230,8 @@ internal class AgentRuntimeOverlayHost(
     fun updateVirtualDisplay(snapshot: VirtualDisplaySnapshot): Boolean {
         val wasActive = virtualDisplayState.value.active
         virtualDisplayState.value = snapshot
+        // 二改：画面交给独立浮窗承载，与胶囊窗口互不影响位置。
+        syncStageWindow(snapshot)
         if (wasActive != snapshot.active) {
             if (!snapshot.active) {
                 VirtualDisplayController.setStageExpanded(false)
@@ -321,6 +327,8 @@ internal class AgentRuntimeOverlayHost(
                     onSupplementModeChange = ::setCapsuleInputMode,
                     onSupplement = { onSupplement(controlRunId, it) },
                     virtualDisplay = virtualDisplayState.value,
+                    // 画面已交给独立浮窗承载，面板内只保留控制按钮，避免重复渲染同一帧。
+                    showStageSection = false,
                     onTakeOverVirtualDisplay = {
                         VirtualDisplayController.setUserControlling(true)
                         onPause(controlRunId)
@@ -435,7 +443,37 @@ internal class AgentRuntimeOverlayHost(
         stageParams = null
     }
 
+
+    /**
+     * 按虚拟屏活动状态创建/销毁预览浮窗（二改）。
+     *
+     * 浮窗与胶囊窗口是两套独立窗口：胶囊继续负责控制按钮（暂停/接管/全屏），
+     * 预览画面单独浮在用户拖到的地方，互不影响位置。
+     */
+    private fun syncStageWindow(snapshot: VirtualDisplaySnapshot) {
+        if (!snapshot.active) {
+            stageWindow?.hide()
+            return
+        }
+        val wm = windowManager ?: return
+        val existing = stageWindow ?: VirtualDisplayStageWindow(
+            context = overlayContext(),
+            windowManager = wm,
+            windowType = overlayType(),
+            createComposeView = ::createOverlayComposeView,
+            onTapCanvas = { nx, ny, longPress ->
+                VirtualDisplayController.dispatchUserTapOnCanvas(nx, ny, longPress)
+            },
+            onSwipeCanvas = { sx, sy, ex, ey, durationMs ->
+                VirtualDisplayController.dispatchUserSwipeOnCanvas(sx, sy, ex, ey, durationMs)
+            },
+        ).also { stageWindow = it }
+        existing.update(snapshot)
+    }
+
     fun removeAllWindows() {
+        stageWindow?.hide()
+        stageWindow = null
         unregisterResultCardBack()
         removeViewSafely(resultCardView)
         resultCardView = null

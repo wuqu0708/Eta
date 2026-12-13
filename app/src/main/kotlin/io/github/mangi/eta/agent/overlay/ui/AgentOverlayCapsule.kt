@@ -125,6 +125,13 @@ internal fun AgentOverlayCapsule(
     onSupplementModeChange: (Boolean) -> Unit,
     onSupplement: (String) -> Unit,
     virtualDisplay: VirtualDisplaySnapshot = VirtualDisplaySnapshot.Inactive,
+    /**
+     * 是否在展开面板内渲染固定尺寸的画面（二改）。
+     *
+     * 虚拟屏预览已改由独立的 [io.github.mangi.eta.agent.overlay.VirtualDisplayStageWindow]
+     * 承载（可自由拖动/缩放），面板里再画一份会产生重复画面，因此宿主传 false。
+     */
+    showStageSection: Boolean = true,
     onTakeOverVirtualDisplay: () -> Unit = {},
     onResumeVirtualDisplay: () -> Unit = {},
     onFullscreenVirtualDisplay: () -> Unit = {},
@@ -647,7 +654,7 @@ private fun ExpandedStagePanel(
         Column(
             modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp),
         ) {
-            if (virtualDisplay.active && !supplementMode) {
+            if (virtualDisplay.active && !supplementMode && showStageSection) {
                 VirtualDisplayStageSection(
                     snapshot = virtualDisplay,
                     accent = accent,
