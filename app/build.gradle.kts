@@ -173,6 +173,8 @@ dependencies {
         implementation(libs.androidx.compose.window.size)
         implementation(libs.androidx.core.ktx)
     }
+    // 导航层尚未迁移：单独恢复 miuix-nav，恢复 nav.core.* / nav.transition.* API（NavEntryBuilder 等）
+    implementation(libs.miuix.nav)
     implementation(libs.androidx.navigationevent)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
