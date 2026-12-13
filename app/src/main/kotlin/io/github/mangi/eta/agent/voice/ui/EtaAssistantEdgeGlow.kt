@@ -1,5 +1,7 @@
 package io.github.mangi.eta.agent.voice.ui
 
+import io.github.mangi.eta.ui.app.FLAT_UI
+
 import android.content.Context
 import android.graphics.LinearGradient
 import android.graphics.Paint
