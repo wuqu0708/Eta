@@ -1,5 +1,7 @@
 package io.github.mangi.eta.ui.screens.terminal
 
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextButton
 import android.content.ClipData
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background

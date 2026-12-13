@@ -1,5 +1,6 @@
 package io.github.mangi.eta.ui.components.chat
 
+import io.github.mangi.eta.ui.m3.flatGlassMaterial
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest

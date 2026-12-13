@@ -1,5 +1,6 @@
 package io.github.mangi.eta.ui.screens.projects
 
+import io.github.mangi.eta.ui.m3.flatGlassMaterial
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

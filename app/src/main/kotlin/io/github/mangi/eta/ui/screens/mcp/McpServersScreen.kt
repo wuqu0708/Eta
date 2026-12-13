@@ -1,5 +1,7 @@
 package io.github.mangi.eta.ui.screens.mcp
 
+import io.github.mangi.eta.ui.m3.flatGlassMaterial
+import androidx.compose.material3.TextButton
 import android.widget.Toast
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background

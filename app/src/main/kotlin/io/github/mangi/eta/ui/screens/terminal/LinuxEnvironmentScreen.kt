@@ -1,5 +1,6 @@
 package io.github.mangi.eta.ui.screens.terminal
 
+import androidx.compose.material3.TextButton
 import android.content.Context
 import android.text.format.Formatter
 import androidx.annotation.StringRes

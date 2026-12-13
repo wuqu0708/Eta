@@ -1,5 +1,6 @@
 package io.github.mangi.eta.ui.components.chat
 
+import io.github.mangi.eta.ui.m3.flatGlassMaterial
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent

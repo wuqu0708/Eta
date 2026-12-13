@@ -1,5 +1,6 @@
 package io.github.mangi.eta.ui.screens.providers
 
+import io.github.mangi.eta.ui.m3.flatGlassMaterial
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable

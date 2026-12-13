@@ -200,3 +200,12 @@ internal fun GlassTextField(
         keyboardOptions = keyboardOptions,
     )
 }
+
+/**
+ * 扁平材质占位（二改）。
+ *
+ * 原实现返回 miuix 的 `GlassMaterial(blurRadius = 0.dp, ...)`；
+ * 扁平版已彻底移除 miuix，这里返回 null，调用方传 material 参数时不会产生任何模糊。
+ */
+@Composable
+internal fun flatGlassMaterial(): Any? = null

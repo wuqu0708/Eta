@@ -1,5 +1,6 @@
 package io.github.mangi.eta.ui.screens.imagegen
 
+import io.github.mangi.eta.ui.m3.flatGlassMaterial
 import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

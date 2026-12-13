@@ -165,3 +165,19 @@ internal fun SearchBar(
         singleLine = true,
     )
 }
+
+
+/** miuix `textButtonColorsPrimary`：主色文字按钮配色。 */
+@Composable
+internal fun textButtonColorsPrimary() = androidx.compose.material3.ButtonDefaults.textButtonColors(
+    contentColor = MaterialTheme.colorScheme.primary,
+)
+
+/** miuix `disabledOnSecondaryVariant`：禁用态次级配色。 */
+@Composable
+internal fun disabledOnSecondaryVariant(): Color =
+    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+
+/** miuix 弹层锚点（兼容旧调用）。 */
+@Composable
+internal fun glassPopupAnchorCompat(): Any? = null
