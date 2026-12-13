@@ -74,8 +74,9 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" \
             | tee /tmp/certs.txt
           # 与期望指纹比对，防止误用别的密钥导致无法覆盖安装
-          EXPECT="35:f6:3b:d1:24:46:ff:32:07:ce:d7:79:4d:fd:74:92:20:10:ef:b7:7f:9c:7f:61:c2:5d:bc:45:12:e0:6c:5f"
-          ACTUAL=$(grep -i "SHA-256 digest" /tmp/certs.txt | head -1 | awk '{print $NF}' | tr '[:upper:]' '[:lower:]')
+          # 注意：apksigner 输出不带冒号，统一去冒号小写比较
+          EXPECT="35f63bd12446ff3207ced7794dfd74922010efb77f9c7f61c25dbc4512e06c5f"
+          ACTUAL=$(grep -i "SHA-256 digest" /tmp/certs.txt | head -1 | awk '{print $NF}' | tr '[:upper:]' '[:lower:]' | tr -d ':')
           if [[ "$ACTUAL" != "$EXPECT" ]]; then
             echo "::error::签名指纹不符：期望 $EXPECT，实际 $ACTUAL"
             exit 1
