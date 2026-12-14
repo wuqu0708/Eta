@@ -13,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 /** miuix `BasicComponentColors` 的类型别名：扁平版直接用 Color 表达标题/摘要色。 */
 internal typealias BasicComponentColors = Color
@@ -178,7 +179,7 @@ internal fun BasicComponent(
 /** miuix `BasicComponentDefaults` 的替代：行内边距等常量。 */
 internal object BasicComponentDefaults {
     val InnerPaddingHorizontal = 16.dp
-    val TitleFontSize = MaterialTheme.typography.bodyLarge.fontSize
+    val TitleFontSize = 16.sp
 
     /** miuix `BasicComponentDefaults.titleColor()`：默认标题色，可覆盖。 */
     @Composable
