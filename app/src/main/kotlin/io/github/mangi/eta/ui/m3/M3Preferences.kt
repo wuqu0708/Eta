@@ -14,6 +14,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
+/** miuix `BasicComponentColors` 的类型别名：扁平版直接用 Color 表达标题/摘要色。 */
+internal typealias BasicComponentColors = Color
+
 /**
  * miuix Preference 系列的 Material 3 替代（二改）。
  *
@@ -36,6 +39,8 @@ internal fun ArrowPreference(
     endActions: (@Composable () -> Unit)? = null,
     startAction: (@Composable () -> Unit)? = null,
     bottomAction: (@Composable () -> Unit)? = null,
+    titleColor: BasicComponentColors = BasicComponentDefaults.titleColor(),
+    summaryColor: BasicComponentColors = BasicComponentDefaults.summaryColor(),
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
@@ -52,17 +57,13 @@ internal fun ArrowPreference(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
-                    color = if (enabled) {
-                        MaterialTheme.colorScheme.onSurface
-                    } else {
-                        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                    },
+                    color = if (enabled) titleColor else titleColor.copy(alpha = 0.38f),
                     style = MaterialTheme.typography.bodyLarge,
                 )
                 if (summary.isNotEmpty()) {
                     Text(
                         text = summary,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = summaryColor,
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
@@ -140,6 +141,8 @@ internal fun BasicComponent(
     endActions: (@Composable () -> Unit)? = null,
     startAction: (@Composable () -> Unit)? = null,
     onClick: (() -> Unit)? = null,
+    titleColor: BasicComponentColors = BasicComponentDefaults.titleColor(),
+    summaryColor: BasicComponentColors = BasicComponentDefaults.summaryColor(),
 ) {
     Row(
         modifier = modifier
@@ -155,13 +158,13 @@ internal fun BasicComponent(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = titleColor,
                 style = MaterialTheme.typography.bodyLarge,
             )
             if (summary.isNotEmpty()) {
                 Text(
                     text = summary,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = summaryColor,
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
@@ -176,4 +179,12 @@ internal fun BasicComponent(
 internal object BasicComponentDefaults {
     val InnerPaddingHorizontal = 16.dp
     val TitleFontSize = MaterialTheme.typography.bodyLarge.fontSize
+
+    /** miuix `BasicComponentDefaults.titleColor()`：默认标题色，可覆盖。 */
+    @Composable
+    fun titleColor(color: Color = MaterialTheme.colorScheme.onSurface): Color = color
+
+    /** miuix `BasicComponentDefaults.summaryColor()`：默认摘要色，可覆盖。 */
+    @Composable
+    fun summaryColor(color: Color = MaterialTheme.colorScheme.onSurfaceVariant): Color = color
 }
